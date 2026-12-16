@@ -13,7 +13,7 @@ final appRouter = <String, WidgetBuilder>{
   '/battle': (context) => const GameScreen(),
   '/battle/no-bots': (context) => const GameScreen(noBots: true),
   '/battle/training': (context) => const GameScreen(training: true),
-  // TASK-59: история боёв и участники боя (аргумент — id боя).
+  // история боёв и участники боя (аргумент — id боя).
   '/history': (context) => const BattleHistoryScreen(),
   '/history/details': (context) => BattleDetailsScreen(
     battleId: ModalRoute.of(context)!.settings.arguments as String,

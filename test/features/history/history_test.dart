@@ -11,7 +11,7 @@ import 'package:front/features/history/ui/battle_history_screen.dart';
 import 'package:front/features/history/ui/widgets/player_stats_card.dart';
 import 'package:front/infrastructure/localization/generated/l10n.dart';
 
-/// История боёв и статистика игрока (TASK-59).
+/// История боёв и статистика игрока.
 
 class _FakeClient extends Fake implements HistoryClient {
   final List<BattleHistoryPage> pages;
@@ -61,7 +61,7 @@ class _CapturingHttp implements AuthorizedHttpClient {
 }
 
 void main() {
-  test('история и статистика — по игре сборки (TASK-60)', () async {
+  test('история и статистика — по игре сборки', () async {
     final http = _CapturingHttp();
     final client = HistoryClient(http, game: AppGame.spinSword);
 

@@ -1,4 +1,4 @@
-# Spin Sword Arena (TASK-60): тот же код, что Dodgepoint, собранный с GAME=spinswordarena —
+# Spin Sword Arena: тот же код, что DTankodrom Arena, собранный с GAME=spinswordarena —
 # свой package id, название, иконки (android/app/build.gradle.kts, brand/spinswordarena),
 # свой ключ подписи (секреты SPINSWORDARENA_ANDROID_*) и свои теги версий spinswordarena-vX.Y.Z.
 # Веб собирается артефактом и никуда не выкладывается.
@@ -208,7 +208,7 @@ jobs:
       - name: Checkout proto repository
         uses: actions/checkout@v4
         with:
-          repository: beartrando/dodgepoint-proto
+          repository: beartrando/tankodrom-arena-proto
           ref: ${{ github.ref_name }}
           path: infra/proto
           token: ${{ secrets.GH_PAT }}
@@ -244,7 +244,7 @@ jobs:
       - name: Checkout play-publish (verify-CLI Google Play)
         uses: actions/checkout@v4
         with:
-          repository: beartrando/dodgepoint-infra
+          repository: beartrando/tankodrom-arena-infra
           ref: ${{ github.ref_name }}
           path: play-publish-src
           sparse-checkout: tools/play-publish

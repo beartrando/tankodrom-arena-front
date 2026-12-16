@@ -3,7 +3,7 @@ import 'dart:ui';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:front/features/game/presentation/flame/nickname_painter.dart';
 
-/// Ник под кружком участника (DODGEPOINT-20).
+/// Ник под кружком участника.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 

@@ -3,7 +3,7 @@ import 'package:front/features/game/presentation/battle_join_flow.dart';
 import 'package:front/features/game/presentation/battle_leave.dart';
 
 void main() {
-  group('battleToLeave (TASK-19): явный выход только по HTTP', () {
+  group('battleToLeave: явный выход только по HTTP', () {
     test('битвы нет — выходить не из чего', () {
       expect(battleToLeave(battleId: null, stage: BattleJoinStage.queued), isNull);
     });

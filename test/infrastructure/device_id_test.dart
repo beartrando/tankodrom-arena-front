@@ -96,7 +96,7 @@ final _uuidV4 = RegExp(
 void main() {
   setUp(DeviceService.resetForTest);
 
-  group('провайдеры ID устройства (TASK-1)', () {
+  group('провайдеры ID устройства', () {
     test('Android: случайный UUID v4, разный на разных устройствах', () async {
       final a = await AndroidDeviceIdProvider().getDeviceId();
       final b = await AndroidDeviceIdProvider().getDeviceId();

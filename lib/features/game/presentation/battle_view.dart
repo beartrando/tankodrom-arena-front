@@ -4,7 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/domain/vec2.dart';
 
-/// Наблюдатель сглаживания (DODGEPOINT-32): что из работы [BattleView] видно
+/// Наблюдатель сглаживания: что из работы [BattleView] видно
 /// игроку как рывки. Все колбэки необязательны.
 class BattleViewTelemetry {
   /// Поправка позиции участника при новом снимке, ед; snapped — показана сразу.
@@ -24,7 +24,7 @@ class BattleViewTelemetry {
 
 /// Последний снимок битвы и «я» — источник данных для рендера и HUD.
 ///
-/// Отрисовка по шкале времени мира (DODGEPOINT-16). Снимок шага симуляции
+/// Отрисовка по шкале времени мира. Снимок шага симуляции
 /// описывает мир на момент [BattleState.worldTime] по часам сервера. Клиент ведёт
 /// свои часы воспроизведения: `часы = локальное время + сдвиг`. Позиция объекта —
 /// позиция из снимка + скорость × (часы − время снимка). Время прихода снимка
@@ -142,7 +142,7 @@ class BattleView extends ValueNotifier<BattleState?> {
   }
 
   /// Сколько секунд прошло от снимка по часам воспроизведения (с ограничениями
-  /// экстраполяции); снимка нет — 0. Для вращения мечей (TASK-56).
+  /// экстраполяции); снимка нет — 0. Для вращения мечей.
   double snapshotAge(DateTime now) {
     final state = value;
     if (state == null) return 0;

@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appTitle": "Dodgepoint",
+  "appTitle": "Tankodrom Arena",
   "play": "Play",
   "playNoBots": "No bots",
   "playTraining": "Training",
@@ -47,7 +47,7 @@
     }
   },
   "connectionLost": "Connection to the server was lost",
-  "battleTitle": "Battle: Dodgepoint",
+  "battleTitle": "Battle: Tankodrom Arena",
   "matchFinished": "Match finished",
   "cancelled": "Cancelled",
   "draw": "Draw",

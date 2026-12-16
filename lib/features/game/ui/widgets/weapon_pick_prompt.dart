@@ -4,7 +4,7 @@ import 'package:front/features/game/presentation/bonus_visuals.dart';
 import 'package:front/features/game/presentation/weapon_visuals.dart';
 import 'package:front/infrastructure/localization/generated/l10n.dart';
 
-/// Подсказка над правым джойстиком — только в тренировке (TASK-55): игрок подошёл
+/// Подсказка над правым джойстиком — только в тренировке: игрок подошёл
 /// к лутбоксу с оружием — что это за оружие. Оружие берётся касанием, сразу; в бою
 /// подсказки нет.
 class WeaponPickPrompt extends StatelessWidget {

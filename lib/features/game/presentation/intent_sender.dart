@@ -5,7 +5,7 @@ import 'package:front/features/game/presentation/game_controls.dart';
 
 /// Отправляет намерения непрерывным потоком: раз в [interval], пока есть ввод.
 ///
-/// Сигнал остановки (DODGEPOINT-17): ввод прекратился — отправляется пустое
+/// Сигнал остановки: ввод прекратился — отправляется пустое
 /// намерение (engine гасит скорость). Сервер держит намерение 1 с, поэтому без
 /// сигнала игрок ехал бы после отпускания джойстика до 1 с. Сигнал повторяется
 /// каждые [interval] (каждый повтор — новый пакет со своим номером), пока сервер
@@ -33,7 +33,7 @@ class IntentSender {
   /// Номер последнего принятого сервером пакета своего участника из последнего снимка.
   final int Function() acknowledgedSeq;
 
-  /// Задержка «начало ввода → пакет отправлен», мс (DODGEPOINT-32).
+  /// Задержка «начало ввода → пакет отправлен», мс.
   final void Function(int ms)? onInputLatency;
 
   Timer? _timer;
@@ -59,7 +59,7 @@ class IntentSender {
     this.onInputLatency,
     this.interval = const Duration(milliseconds: 100),
   }) {
-    // Тап «взять оружие» (DODGEPOINT-38) уходит сразу.
+    // Тап «взять оружие» уходит сразу.
     controls.onPick = flush;
   }
 

@@ -54,9 +54,9 @@ class S {
     return Localizations.of<S>(context, S);
   }
 
-  /// `Dodgepoint`
+  /// `Tankodrom Arena`
   String get appTitle {
-    return Intl.message('Dodgepoint', name: 'appTitle', desc: '', args: []);
+    return Intl.message('Tankodrom Arena', name: 'appTitle', desc: '', args: []);
   }
 
   /// `Play`
@@ -169,10 +169,10 @@ class S {
     );
   }
 
-  /// `Battle: Dodgepoint`
+  /// `Battle: Tankodrom Arena`
   String get battleTitle {
     return Intl.message(
-      'Battle: Dodgepoint',
+      'Battle: Tankodrom Arena',
       name: 'battleTitle',
       desc: '',
       args: [],

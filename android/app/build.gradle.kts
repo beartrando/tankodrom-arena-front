@@ -15,7 +15,7 @@ if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(FileInputStream(keystorePropertiesFile))
 }
 
-// Игра сборки (TASK-60): --dart-define=GAME=spinswordarena собирает Spin Sword Arena —
+// Игра сборки: --dart-define=GAME=spinswordarena собирает Spin Sword Arena —
 // свой package id, название и иконки (оверлей brand/spinswordarena/android/res). Flutter
 // передаёт dart-define в Gradle свойством dart-defines: base64 через запятую.
 val dartDefines: Map<String, String> = (project.findProperty("dart-defines") as String?)
@@ -29,7 +29,7 @@ val dartDefines: Map<String, String> = (project.findProperty("dart-defines") as 
 val spinSword = dartDefines["GAME"] == "spinswordarena"
 
 android {
-    namespace = "org.beartrando.dodgepoint"
+    namespace = "org.beartrando.tankodromarena"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -39,8 +39,8 @@ android {
     }
 
     defaultConfig {
-        applicationId = if (spinSword) "org.beartrando.spinswordarena" else "org.beartrando.dodgepoint"
-        manifestPlaceholders["appLabel"] = if (spinSword) "Spin Sword Arena" else "Dodgepoint"
+        applicationId = if (spinSword) "org.beartrando.spinswordarena" else "org.beartrando.tankodromarena"
+        manifestPlaceholders["appLabel"] = if (spinSword) "Spin Sword Arena" else "Tankodrom Arena"
 
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion

@@ -5,7 +5,7 @@ import 'package:front/features/game/presentation/participant_profiles.dart';
 import 'package:front/features/profile/ui/widgets/profile_avatar_view.dart';
 import 'package:front/infrastructure/localization/generated/l10n.dart';
 
-/// Таблица рейтинга битвы (DODGEPOINT-19, 20): аватар и ник участника,
+/// Таблица рейтинга битвы: аватар и ник участника,
 /// исходящие попадания, входящие попадания, выбивания. Своя строка выделена.
 /// [rows] уже отсортированы ([BattleRatingRow.sorted]). Пока профиль участника
 /// не загружен — заглушка вместо аватара и короткий id вместо ника.

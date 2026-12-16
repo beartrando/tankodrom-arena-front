@@ -6,7 +6,7 @@ import 'device_id_provider.dart';
 ///
 /// Раньше здесь был `androidInfo.id` — это `Build.ID`, номер сборки прошивки,
 /// одинаковый у всех телефонов на ней, из-за чего разные устройства попадали
-/// в один аккаунт (TASK-1).
+/// в один аккаунт.
 class AndroidDeviceIdProvider implements DeviceIdProvider {
   final Uuid _uuid;
 

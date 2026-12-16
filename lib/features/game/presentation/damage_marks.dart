@@ -1,6 +1,6 @@
 import 'package:front/features/game/domain/battle_state.dart';
 
-/// Попадание по участнику (TASK-66): сколько жизней снято и когда это увидели.
+/// Попадание по участнику: сколько жизней снято и когда это увидели.
 class DamageMark {
   final String profileId;
   final int amount;
@@ -13,7 +13,7 @@ class DamageMark {
       (now.difference(at).inMicroseconds / DamageMarks.lifetime.inMicroseconds).clamp(0.0, 1.0);
 }
 
-/// Метки урона (TASK-66): по снимкам видно, у кого убыли жизни, — на месте
+/// Метки урона: по снимкам видно, у кого убыли жизни, — на месте
 /// участника вспышка и всплывающее «−N». Новый снимок сравнивается с прошлым;
 /// рост жизней (сердце, возвращение в бой) меток не даёт.
 class DamageMarks {

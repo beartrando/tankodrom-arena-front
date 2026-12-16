@@ -132,7 +132,7 @@ void main() {
       expect(h.starts, hasLength(4));
     });
 
-    test('TASK-34: Play Again returns to the same battle; temporary engine rejections end in joined', () async {
+    test('Play Again returns to the same battle; temporary engine rejections end in joined', () async {
       final h = _Harness(init: [
         _props(BattleStatus.started, map: true),
         _props(BattleStatus.started, map: true),
@@ -179,7 +179,7 @@ void main() {
       expect(h.starts, isEmpty);
     });
 
-    test('TASK-17: engine never brings the battle up: initBattle once more, then unavailable', () async {
+    test('engine never brings the battle up: initBattle once more, then unavailable', () async {
       final h = _Harness(init: [_props(BattleStatus.matched), _props(BattleStatus.matched)]);
 
       await h.begin();
@@ -199,7 +199,7 @@ void main() {
       expect(h.starts, ['b1']);
     });
 
-    test('TASK-17: initBattle never answers: unavailable', () async {
+    test('initBattle never answers: unavailable', () async {
       final h = _Harness();
 
       await h.begin();
@@ -211,7 +211,7 @@ void main() {
       expect(h.flow.stage.value, BattleJoinStage.unavailable);
     });
 
-    test('TASK-17: waiting for opponents in the queue is not limited', () async {
+    test('waiting for opponents in the queue is not limited', () async {
       final h = _Harness(init: List.filled(100, _props(BattleStatus.created)));
 
       await h.begin();

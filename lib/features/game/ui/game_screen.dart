@@ -14,7 +14,7 @@ import 'package:front/features/game/presentation/battle_join_flow.dart';
 import 'package:front/features/game/presentation/battle_snapshot_gate.dart';
 import 'package:front/features/game/presentation/battle_leave.dart';
 import 'package:front/features/game/presentation/battle_view.dart';
-import 'package:front/features/game/presentation/flame/dodge_game.dart';
+import 'package:front/features/game/presentation/flame/tankodrom_game.dart';
 import 'package:front/features/game/presentation/game_controls.dart';
 import 'package:front/features/game/infrastructure/telemetry/client_telemetry_probes.dart';
 import 'package:front/features/game/presentation/intent_sender.dart';
@@ -43,10 +43,10 @@ import 'package:front/infrastructure/localization/generated/l10n.dart';
 /// к сформированной битве по streaming, отображает снимки арены и отправляет намерения.
 /// Мир считается на сервере.
 class GameScreen extends ConsumerWidget {
-  /// Кнопка «без ботов» (TASK-21): новая арена, куда боты не заходят.
+  /// Кнопка «без ботов»: новая арена, куда боты не заходят.
   final bool noBots;
 
-  /// Тренировка (TASK-2): личная арена с ботами, которые не стреляют.
+  /// Тренировка: личная арена с ботами, которые не стреляют.
   final bool training;
 
   const GameScreen({super.key, this.noBots = false, this.training = false});
@@ -95,7 +95,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
   late final GameControls _controls;
   late final IntentSender _sender;
   late final ClientTelemetryProbes _probes;
-  late final DodgeGame _game;
+  late final TankodromGame _game;
   late final MusicController _music;
   final FocusNode _focusNode = FocusNode();
   StreamSubscription<BattleState>? _subscription;
@@ -107,7 +107,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
   /// Таблица рейтинга поверх арены открыта.
   bool _showRating = false;
 
-  /// Какие снимки показывать: «Заново» может вернуть в ту же битву (TASK-34).
+  /// Какие снимки показывать: «Заново» может вернуть в ту же битву.
   late final BattleSnapshotGate _gate;
 
   int? _lastLives;
@@ -140,7 +140,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
       onInputLatency: (ms) => telemetry.inputLatency(ms.toDouble()),
     )..start();
     _gate = BattleSnapshotGate(_channel.profileId);
-    _game = DodgeGame(view: _view, profiles: _profiles);
+    _game = TankodromGame(view: _view, profiles: _profiles);
     _controls.cameraAngle = () => _game.cameraAngle;
     _music = ref.read(musicControllerProvider)..play();
 
@@ -185,7 +185,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
 
   void _onBattle(BattleState battle) {
     // После «Заново» сокет может ещё получать прежнюю битву — в том числе ту же,
-    // куда игрок возвращается (TASK-33): до приёма engine её снимки не показываются.
+    // куда игрок возвращается: до приёма engine её снимки не показываются.
     if (!_gate.accepts(battle, battleId: _join.battleId, stage: _join.stage.value)) return;
 
     _view.value = battle;
@@ -232,7 +232,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
     messenger.showSnackBar(SnackBar(content: Text(text)));
   }
 
-  /// Явный выход — всегда по HTTP battle/leave (TASK-19): matchmaking освобождает
+  /// Явный выход — всегда по HTTP battle/leave: matchmaking освобождает
   /// место и передаёт выход в engine на любой стадии, включая принятого, но ещё
   /// не подключившегося игрока.
   void _leaveCurrent() {
@@ -317,7 +317,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
                       return GameOverPanel(title: s.battleCancelled, onRestart: _restart, onExit: _exit);
                     }
                     if (stage == BattleJoinStage.unavailable) {
-                      // Из битвы не выходим: повторный вход заново отправит приём в engine (TASK-17).
+                      // Из битвы не выходим: повторный вход заново отправит приём в engine.
                       return GameOverPanel(title: s.battleUnavailable, onRestart: _join.begin, onExit: _exit);
                     }
                     return const Center(child: CircularProgressIndicator());
@@ -404,12 +404,12 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
     );
   }
 
-  /// Левый джойстик — движение, правый — стрельба (DODGEPOINT-37): вбок —
+  /// Левый джойстик — движение, правый — стрельба: вбок —
   /// поворот выстрелов относительно цели, вверх / вниз — заряд способностей,
-  /// оружие берётся касанием лутбокса (TASK-55; в тренировке над стиком — описание).
+  /// оружие берётся касанием лутбокса (в тренировке над стиком — описание).
   /// У правого края — шкалы заряда с оружием, вверху — действующие бонусы.
   Widget _buildControls(BattleParticipant me) {
-    // Описание оружия — только в тренировке (TASK-55).
+    // Описание оружия — только в тренировке.
     final weapon = widget.training ? WeaponPickPrompt.nearby(me, _view.value?.pickups ?? const []) : null;
 
     return SafeArea(

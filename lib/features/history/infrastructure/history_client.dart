@@ -8,14 +8,14 @@ import 'package:front/infrastructure/http/providers/authorized_http_client_provi
 import 'package:front/infrastructure/proto/converters/timestamp_converter.dart';
 import 'package:front/app_game.dart';
 
-/// История боёв, детали боя и статистика игрока по HTTP (gateway, TASK-59).
+/// История боёв, детали боя и статистика игрока по HTTP (gateway).
 class HistoryClient {
   static const pageSize = 20;
   static const _timestamp = TimestampConverter();
 
   final AuthorizedHttpClient http;
 
-  /// История и статистика — по игре сборки (TASK-60).
+  /// История и статистика — по игре сборки.
   final AppGame game;
 
   HistoryClient(this.http, {AppGame? game}) : game = game ?? appGame;
@@ -131,7 +131,7 @@ final historyClientProvider = Provider<HistoryClient>(
   (ref) => HistoryClient(ref.watch(authorizedHttpClientProvider)),
 );
 
-/// Статистика игрока (TASK-59); обновляется при каждом открытии профиля.
+/// Статистика игрока; обновляется при каждом открытии профиля.
 final playerStatsProvider = FutureProvider.autoDispose<PlayerStats>(
   (ref) => ref.watch(historyClientProvider).stats(),
 );

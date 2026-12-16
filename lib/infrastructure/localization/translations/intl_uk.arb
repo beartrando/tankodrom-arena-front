@@ -1,6 +1,6 @@
 {
   "@@locale": "uk",
-  "appTitle": "Dodgepoint",
+  "appTitle": "Tankodrom Arena",
   "play": "Грати",
   "playNoBots": "Без ботів",
   "playTraining": "Тренування",
@@ -17,7 +17,7 @@
   "loading": "Завантаження...",
   "error": "Помилка: {error}",
   "connectionLost": "З'єднання із сервером втрачено",
-  "battleTitle": "Матч: Dodgepoint",
+  "battleTitle": "Матч: Tankodrom Arena",
   "matchFinished": "Матч завершено",
   "cancelled": "Скасовано",
   "draw": "Нічия",

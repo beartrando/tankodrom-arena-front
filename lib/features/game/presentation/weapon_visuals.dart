@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/infrastructure/localization/generated/l10n.dart';
 
-/// Вид оружия (DODGEPOINT-38): значок паттерна стрельбы — схема того, как летят
+/// Вид оружия: значок паттерна стрельбы — схема того, как летят
 /// снаряды («вперёд» — вверх), цвет роли и название. Свои ассеты, без картинок.
 abstract final class WeaponVisuals {
   /// Основное — золото, второстепенное — бирюза.
@@ -26,7 +26,7 @@ abstract final class WeaponVisuals {
     WeaponPattern.unknown => '?',
   };
 
-  /// Короткое описание оружия (TASK-55, подсказка в тренировке).
+  /// Короткое описание оружия (подсказка в тренировке).
   static String info(S s, WeaponPattern pattern) => switch (pattern) {
     WeaponPattern.single => s.weaponSingleInfo,
     WeaponPattern.spread => s.weaponSpreadInfo,
@@ -40,14 +40,14 @@ abstract final class WeaponVisuals {
     WeaponPattern.unknown => '',
   };
 
-  /// Название оружия (TASK-56: у мечей паттерна нет).
+  /// Название оружия (у мечей паттерна нет).
   static String weaponName(S s, {required WeaponPattern pattern, required bool swords}) =>
       swords ? s.weaponSwords : name(s, pattern);
 
   static String weaponInfo(S s, {required WeaponPattern pattern, required bool swords}) =>
       swords ? s.weaponSwordsInfo : info(s, pattern);
 
-  /// Значок мечей (TASK-56): два скрещённых клинка в круге диаметром [size].
+  /// Значок мечей: два скрещённых клинка в круге диаметром [size].
   static void paintSwordsGlyph(Canvas canvas, Offset center, double size, Color color) {
     final r = size / 2;
     final blade = Paint()
@@ -154,7 +154,7 @@ class WeaponGlyph extends StatelessWidget {
   final Color color;
   final double size;
 
-  /// Мечи (TASK-56) вместо паттерна.
+  /// Мечи вместо паттерна.
   final bool swords;
 
   const WeaponGlyph(this.pattern, {super.key, required this.color, this.size = 20, this.swords = false});

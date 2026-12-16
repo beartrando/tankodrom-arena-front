@@ -110,7 +110,7 @@ void main() {
       expect(state.projectiles.single.velocity, const Vec2(0, -620));
     });
 
-    test('TASK-61: устаревшие Ring, «Энергия» и второстепенная роль — unknown', () {
+    test('устаревшие Ring, «Энергия» и второстепенная роль — unknown', () {
       final state = BattleConverter.fromProto(battle_proto.BattleObject()
         ..id = 'b1'
         ..participants.add(battle_proto.BattleParticipant()
@@ -131,7 +131,7 @@ void main() {
       expect(state.pickups[1].bonus, BonusKind.unknown);
     });
 
-    test('намерение → proto: движение и направление стрельбы правым стиком (TASK-57)', () {
+    test('намерение → proto: движение и направление стрельбы правым стиком', () {
       final proto = BattleConverter.intentToProto(const BattleIntent(move: Vec2(0.6, -0.8), aim: Vec2(-0.5, 0.7)));
 
       expect(proto.move.x, closeTo(0.6, 1e-9));
@@ -141,7 +141,7 @@ void main() {
       expect(proto.hasAim(), isFalse);
     });
 
-    test('снимок: направление стрельбы участника (TASK-57); нет поля — ноль', () {
+    test('снимок: направление стрельбы участника; нет поля — ноль', () {
       final state = BattleConverter.fromProto(battle_proto.BattleObject()
         ..id = 'b1'
         ..participants.addAll([
@@ -155,7 +155,7 @@ void main() {
       expect(state.participant('other')!.fireDirection, Vec2.zero);
     });
 
-    test('снимок: действующие бонусы, лутбоксы с редкостью (DODGEPOINT-37); способности игнорируются (TASK-61)', () {
+    test('снимок: действующие бонусы, лутбоксы с редкостью; способности игнорируются', () {
       final until = DateTime.utc(2026, 1, 1, 0, 0, 10);
       final proto = battle_proto.BattleObject()
         ..id = 'b1'
@@ -202,7 +202,7 @@ void main() {
       expect(state.pickups.single.velocity, const Vec2(-10, 0));
     });
 
-    test('DODGEPOINT-38: оружие участника, паттерн снаряда, лучи, содержимое лутбоксов, тап «взять»', () {
+    test('оружие участника, паттерн снаряда, лучи, содержимое лутбоксов, тап «взять»', () {
       final until = DateTime.utc(2026, 1, 1, 0, 0, 1);
       battle_proto.BattleWeapon weapon(battle_proto.WeaponPattern pattern, battle_proto.Rarity rarity) =>
           battle_proto.BattleWeapon()
@@ -251,7 +251,7 @@ void main() {
       expect([state.pickups[0].isWeapon, state.pickups[0].weapon, state.pickups[0].role], [true, WeaponPattern.doubleShot, WeaponRole.primary]);
       expect([state.pickups[1].isWeapon, state.pickups[1].bonus], [false, BonusKind.magnet]);
 
-      // DODGEPOINT-39: лутбоксы арены
+      // лутбоксы арены
       BonusKind bonus(battle_proto.BonusKind kind) =>
           BattleConverter.fromProto(battle_proto.BattleObject()
                 ..id = 'b'
@@ -301,7 +301,7 @@ void main() {
       expect(state.arenaRadius, 0);
     });
 
-    test('сужение арены (DODGEPOINT-34): стена на текущем радиусе из снимка', () {
+    test('сужение арены: стена на текущем радиусе из снимка', () {
       final properties = BattleProperties(
         id: 'b1',
         status: BattleStatus.started,

@@ -3,7 +3,7 @@ import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/domain/vec2.dart';
 import 'package:front/features/game/presentation/battle_view.dart';
 
-/// Отрисовка по шкале времени мира (DODGEPOINT-16).
+/// Отрисовка по шкале времени мира.
 void main() {
   const speed = 130.0; // ед/с вдоль X
   final t0 = DateTime.utc(2026, 1, 1);

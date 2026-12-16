@@ -1,4 +1,4 @@
-/// Как участник закончил бой (TASK-58/59). [inBattle] — ещё в бою.
+/// Как участник закончил бой. [inBattle] — ещё в бою.
 enum ExitReason {
   inBattle,
   eliminated,
@@ -9,7 +9,7 @@ enum ExitReason {
   battleFinished,
 }
 
-/// Бой в истории игрока (TASK-59).
+/// Бой в истории игрока.
 class BattleHistoryEntry {
   final String battleId;
   final DateTime startedAt;

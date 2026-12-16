@@ -5,11 +5,11 @@ import 'package:front/features/game/ui/widgets/primary_weapon_badge.dart';
 import 'package:front/features/game/ui/widgets/effects_bar.dart';
 import 'package:front/features/game/presentation/weapon_visuals.dart';
 
-/// Значок основного оружия (TASK-61: шкал заряда нет) и панель действующих бонусов (DODGEPOINT-37).
+/// Значок основного оружия (шкал заряда нет) и панель действующих бонусов.
 void main() {
   Widget host(Widget child) => MaterialApp(home: Scaffold(body: SizedBox(height: 300, child: child)));
 
-  testWidgets('у стика — только значок основного оружия, шкал заряда нет (TASK-61)', (tester) async {
+  testWidgets('у стика — только значок основного оружия, шкал заряда нет', (tester) async {
     await tester.pumpWidget(host(const PrimaryWeaponBadge(weapon: BattleWeapon(WeaponPattern.spiral))));
 
     expect(tester.widget<WeaponGlyph>(find.byKey(const ValueKey('weaponPrimary'))).pattern, WeaponPattern.spiral);

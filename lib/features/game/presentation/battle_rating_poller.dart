@@ -4,7 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:front/features/game/domain/battle_properties.dart';
 import 'package:front/features/game/domain/battle_rating.dart';
 
-/// Рейтинг текущей битвы (DODGEPOINT-19): опрашивает свойства битвы раз в
+/// Рейтинг текущей битвы: опрашивает свойства битвы раз в
 /// [interval] (engine публикует их раз в секунду) и держит отсортированные строки
 /// в [rating]. Битва завершилась — последний рейтинг остаётся, опрос прекращается.
 /// Ошибка запроса не мешает игре: остаётся прежний рейтинг.

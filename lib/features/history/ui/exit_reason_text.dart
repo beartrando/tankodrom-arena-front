@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:front/features/history/domain/battle_history.dart';
 import 'package:front/infrastructure/localization/generated/l10n.dart';
 
-/// Подпись и цвет итога участника (TASK-59).
+/// Подпись и цвет итога участника.
 abstract final class ExitReasonText {
   static String label(S s, ExitReason reason) => switch (reason) {
     ExitReason.inBattle => s.exitInBattle,

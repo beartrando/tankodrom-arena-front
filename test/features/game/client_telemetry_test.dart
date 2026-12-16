@@ -8,7 +8,7 @@ import 'package:front/features/game/presentation/battle_view.dart';
 import 'package:front/features/game/presentation/game_controls.dart';
 import 'package:front/features/game/presentation/intent_sender.dart';
 
-/// Телеметрия клиента: что видит игрок (DODGEPOINT-32).
+/// Телеметрия клиента: что видит игрок.
 void main() {
   group('NetworkTelemetry: рендер, сглаживание, контекст', () {
     late int now;

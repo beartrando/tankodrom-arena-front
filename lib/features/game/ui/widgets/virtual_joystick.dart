@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 /// [onChanged] receives the deflection with screen axes (x right, y down),
 /// each component in -1..1 and total length ≤ 1.
 ///
-/// [onTap] — a short touch without noticeable deflection (DODGEPOINT-38: pick up
+/// [onTap] — a short touch without noticeable deflection (pick up
 /// a weapon with the right stick).
 class VirtualJoystick extends StatefulWidget {
   final ValueChanged<Offset> onChanged;

@@ -14,7 +14,7 @@ import 'package:front/features/game/presentation/participant_profiles.dart';
 import 'package:front/features/game/ui/widgets/rating_table.dart';
 import 'package:front/infrastructure/localization/generated/l10n.dart';
 
-/// Рейтинг битвы (DODGEPOINT-19) с ником и аватаром (DODGEPOINT-20).
+/// Рейтинг битвы с ником и аватаром.
 void main() {
   const me = 'me-0000-1111';
   const bot = 'bot-2222-3333';

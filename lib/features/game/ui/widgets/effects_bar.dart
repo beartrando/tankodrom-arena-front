@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/presentation/bonus_visuals.dart';
 
-/// Действующие бонусы игрока (DODGEPOINT-37): значок, оставшиеся секунды,
+/// Действующие бонусы игрока: значок, оставшиеся секунды,
 /// у щита — сколько попаданий ещё поглотит. Цвет рамки — редкость.
 class EffectsBar extends StatelessWidget {
   final List<BattleEffect> effects;

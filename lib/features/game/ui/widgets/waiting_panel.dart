@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:front/infrastructure/localization/generated/l10n.dart';
 
 /// Ожидание, пока matchmaking сформирует битву. Ботов зовёт сервер
-/// (в каждой битве их 10, DODGEPOINT-14); игрок только ждёт или уходит в лобби.
+/// (в каждой битве их 10); игрок только ждёт или уходит в лобби.
 class WaitingPanel extends StatelessWidget {
   final VoidCallback onExit;
 

@@ -40,7 +40,7 @@ void main() {
       expect([intent.aim.x, intent.aim.y], [0, -1]);
     });
 
-    test('TASK-57: правый стик — направление стрельбы относительно экрана, в мир — по углу камеры', () {
+    test('правый стик — направление стрельбы относительно экрана, в мир — по углу камеры', () {
       // Камера повёрнута на +90°: «вверх» на экране = +X мира (как у движения).
       final controls = GameControls()..cameraAngle = () => math.pi / 2;
 
@@ -55,7 +55,7 @@ void main() {
       expect(left.y, closeTo(-0.6, 1e-9));
     });
 
-    test('TASK-57: стик в мёртвой зоне (например, при тапе «взять») — направления нет, автоприцел', () {
+    test('стик в мёртвой зоне (например, при тапе «взять») — направления нет, автоприцел', () {
       final controls = GameControls()..rightStick = const Vec2(0.1, -0.1);
 
       expect(controls.takeIntent().aim, Vec2.zero);
@@ -72,7 +72,7 @@ void main() {
       expect(controls.takeIntent().aim.x, 1);
     });
 
-    test('DODGEPOINT-38: стрелки плавно: упор за 0.6 с, отпустил — в центр за 0.2 с, ↑ — вверх экрана', () {
+    test('стрелки плавно: упор за 0.6 с, отпустил — в центр за 0.2 с, ↑ — вверх экрана', () {
       var now = 0;
       final controls = GameControls(nowMs: () => now)..keyboardAim = const Vec2(-1, -1);
       final x = <double>[];
@@ -122,7 +122,7 @@ void main() {
 
       expect(controls.takeIntent().isIdle, isTrue);
     });
-      test('DODGEPOINT-38: тап «взять» — в ближайшем намерении один раз, сразу зовёт onPick; сброс снимает', () {
+      test('тап «взять» — в ближайшем намерении один раз, сразу зовёт onPick; сброс снимает', () {
       var picks = 0;
       final controls = GameControls()..onPick = () => picks++;
 

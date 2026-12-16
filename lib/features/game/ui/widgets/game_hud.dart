@@ -8,7 +8,7 @@ class GameHud extends StatelessWidget {
   final int lives;
   final VoidCallback onBack;
 
-  /// Показать/скрыть таблицу рейтинга (DODGEPOINT-19).
+  /// Показать/скрыть таблицу рейтинга.
   final VoidCallback onRating;
 
   const GameHud({super.key, required this.players, required this.lives, required this.onBack, required this.onRating});

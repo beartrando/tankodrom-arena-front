@@ -12,7 +12,7 @@ battle_proto.Vec2 _v(double x, double y) => battle_proto.Vec2()
   ..x = x
   ..y = y;
 
-/// Вращающиеся мечи и сила оружия (TASK-56).
+/// Вращающиеся мечи и сила оружия.
 void main() {
   group('снимок', () {
     test('мечник: тип оружия, сила, мечи; урон снаряда; лутбоксы с мечами и усилением', () {
@@ -70,7 +70,7 @@ void main() {
   group('вид', () {
     Widget host(Widget child) => MaterialApp(home: Scaffold(body: Center(child: child)));
 
-    testWidgets('значок у стика: мечи и число мечей; у стрелка — выстрелов за цикл (TASK-65)', (tester) async {
+    testWidgets('значок у стика: мечи и число мечей; у стрелка — выстрелов за цикл', (tester) async {
       await tester.pumpWidget(host(const PrimaryWeaponBadge(
         weapon: BattleWeapon(WeaponPattern.single, Rarity.common, WeaponType.swords),
         power: 3,

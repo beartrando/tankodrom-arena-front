@@ -5,7 +5,7 @@ import 'package:front/features/history/infrastructure/history_client.dart';
 import 'package:front/features/history/ui/exit_reason_text.dart';
 import 'package:front/infrastructure/localization/generated/l10n.dart';
 
-/// История боёв игрока (TASK-59): последние бои, новые сверху, подгрузка при
+/// История боёв игрока: последние бои, новые сверху, подгрузка при
 /// прокрутке; тап — участники боя. Тренировки сервер не отдаёт.
 class BattleHistoryScreen extends ConsumerStatefulWidget {
   const BattleHistoryScreen({super.key});

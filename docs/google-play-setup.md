@@ -1,4 +1,4 @@
-# Google Play — создание и публикация dodgepoint (чеклист)
+# Google Play — создание и публикация tankodrom-arena (чеклист)
 
 
 создадим keystore
@@ -23,7 +23,7 @@ keytool -list -v \
 1. Открой Firebase Console
    Firebase Console
 https://console.firebase.google.com/?utm_source=chatgpt.com
-1. Создай Firebase-проект Dodgepoint.
+1. Создай Firebase-проект Tankodrom Arena.
 2. Открой Project settings → General.
 3. В разделе Your apps найди Android-приложение.
 4. Если его ещё нет — нажми Add app → Android.
@@ -44,7 +44,7 @@ https://console.cloud.google.com/projectcreate?utm_source=chatgpt.com
 (todo автоматизировать на терраформ)
 
 создаем сервис аккаунт на гуглклауд
-https://console.cloud.google.com/iam-admin/serviceaccounts/create?project=dodgepoint&supportedpurview=project
+https://console.cloud.google.com/iam-admin/serviceaccounts/create?project=tankodrom-arena&supportedpurview=project
 
 
 
@@ -56,15 +56,15 @@ https://console.cloud.google.com/iam-admin/serviceaccounts/create?project=dodgep
 ## 1. 🖱 Создание приложения
 
 1. Play Console → **Create app**:
-    - App name: `Dodgepoint` (или актуальное название);
-    - Package: **`org.beartrando.dodgepoint`** (зафиксирован в `android/app/build.gradle.kts` и CI deploy.yml — не меняется);
+    - App name: `Tankodrom Arena` (или актуальное название);
+    - Package: **`org.beartrando.tankodromarena`** (зафиксирован в `android/app/build.gradle.kts` и CI deploy.yml — не меняется);
     - Free / Paid: **Free**;
     - Default language: `en-US`.
 2. Поставить галочки утверждений (контент для детей, соответствие законам и т.п.).
 
 ## 2. 🧪 Internal testing (внутреннее тестирование)
 
-1. Play Console → Dodgepoint → **Test and release → Testing → Internal testing**.
+1. Play Console → Tankodrom Arena → **Test and release → Testing → Internal testing**.
 2. Создать тестовый трек **Internal testing**, если он ещё не создан.
 3. Создать список тестеров (email list) либо использовать существующий.
 4. Добавить существующую группу тестеров:
@@ -78,7 +78,7 @@ https://console.cloud.google.com/iam-admin/serviceaccounts/create?project=dodgep
 
 
 
-Google Play — создание Service Account для CI/CD Dodgepoint
+Google Play — создание Service Account для CI/CD Tankodrom Arena
 
 1. Создание Service Account в Google Cloud
 
@@ -88,9 +88,9 @@ Google Play — создание Service Account для CI/CD Dodgepoint
 делаем json ключ
 
 https://console.cloud.google.com/iam-admin/serviceaccounts?utm_source=chatgpt.com
-Убедись, что выбран проект Dodgepoint.
+Убедись, что выбран проект Tankodrom Arena.
 
-Найди dodgepoint-ci и нажми на него.
+Найди tankodrom-arena-ci и нажми на него.
 2. Создай ключ
 1. Перейди во вкладку Keys.
 2. Нажми Add key.
@@ -112,13 +112,13 @@ GOOGLE_PLAY_SERVICE_ACCOUNT
 
 положить  содержимое сюда secret/keys/googlePlay/spinswordarena-google-play-key.json
 
-Теперь добавляем Service Account в Google Play Console, чтобы он получил право публиковать Dodgepoint.
+Теперь добавляем Service Account в Google Play Console, чтобы он получил право публиковать Tankodrom Arena.
 1. Открой управление пользователями
    https://play.google.com/console/?utm_source=chatgpt.com
    Google Play Console → Manage accounts - Users and permissions
 
 3. Настрой доступ
-   В разделе App permissions выбери приложение Dodgepoint.
+   В разделе App permissions выбери приложение Tankodrom Arena.
 
 Выдай разрешение:
 - Release apps to testing tracks — для Internal и Closed testing.

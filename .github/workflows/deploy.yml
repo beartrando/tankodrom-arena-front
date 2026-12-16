@@ -204,7 +204,7 @@ jobs:
       - name: Checkout proto repository
         uses: actions/checkout@v4
         with:
-          repository: beartrando/dodgepoint-proto
+          repository: beartrando/tankodrom-arena-proto
           ref: ${{ github.ref_name }}
           path: infra/proto
           token: ${{ secrets.GH_PAT }}
@@ -240,7 +240,7 @@ jobs:
       - name: Checkout play-publish (verify-CLI Google Play)
         uses: actions/checkout@v4
         with:
-          repository: beartrando/dodgepoint-infra
+          repository: beartrando/tankodrom-arena-infra
           ref: ${{ github.ref_name }}
           path: play-publish-src
           sparse-checkout: tools/play-publish
@@ -281,7 +281,7 @@ jobs:
         uses: r0adkll/upload-google-play@v1
         with:
           serviceAccountJson: google-play.json
-          packageName: org.beartrando.dodgepoint
+          packageName: org.beartrando.tankodromarena
           releaseFiles: build/app/outputs/bundle/release/app-release.aab
           tracks: alpha
           whatsNewDirectory: ./whatsnew
@@ -298,7 +298,7 @@ jobs:
         uses: r0adkll/upload-google-play@v1
         with:
           serviceAccountJson: google-play.json
-          packageName: org.beartrando.dodgepoint
+          packageName: org.beartrando.tankodromarena
           releaseFiles: build/app/outputs/bundle/release/app-release.aab
           tracks: production
           whatsNewDirectory: ./whatsnew

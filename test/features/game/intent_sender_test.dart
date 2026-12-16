@@ -4,7 +4,7 @@ import 'package:front/features/game/domain/vec2.dart';
 import 'package:front/features/game/presentation/game_controls.dart';
 import 'package:front/features/game/presentation/intent_sender.dart';
 
-/// Сигнал остановки и его повтор до подтверждения (DODGEPOINT-17).
+/// Сигнал остановки и его повтор до подтверждения.
 void main() {
   late GameControls controls;
   late List<BattleIntent> sent;
@@ -169,7 +169,7 @@ void main() {
     expect(sent.last.isIdle, isTrue);
   });
 
-  test('DODGEPOINT-38: тап «взять» уходит сразу и один раз', () {
+  test('тап «взять» уходит сразу и один раз', () {
     controls.requestPick();
 
     expect(sent, hasLength(1));

@@ -8,7 +8,7 @@ class GameOverPanel extends StatelessWidget {
   final VoidCallback onRestart;
   final VoidCallback onExit;
 
-  /// Таблица рейтинга битвы (DODGEPOINT-19); null — без неё.
+  /// Таблица рейтинга битвы; null — без неё.
   final Widget? rating;
 
   const GameOverPanel({

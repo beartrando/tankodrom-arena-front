@@ -11,7 +11,7 @@ import 'package:front/features/game/ui/widgets/virtual_joystick.dart';
 import 'package:front/features/game/ui/widgets/weapon_pick_prompt.dart';
 import 'package:front/infrastructure/localization/generated/l10n.dart';
 
-/// Оружие на экране (DODGEPOINT-38): тап по правому стику, подсказка «взять»,
+/// Оружие на экране: тап по правому стику, подсказка «взять»,
 /// значки паттернов и лутбоксы.
 void main() {
   BattleParticipant me(Vec2 position) => BattleParticipant(
@@ -68,7 +68,7 @@ void main() {
   });
 
   group('WeaponPickPrompt', () {
-    test('TASK-55: ближайший лутбокс с оружием в пределах подхода; бонусы и далёкие не в счёт', () {
+    test('ближайший лутбокс с оружием в пределах подхода; бонусы и далёкие не в счёт', () {
       final edge = 14 + 18 + WeaponPickPrompt.approach;
       final pickups = [
         weapon('far', Vec2(edge - 5, 0)),
@@ -82,7 +82,7 @@ void main() {
       expect(WeaponPickPrompt.nearby(me(Vec2(-edge, 0)), [pickups.first]), isNull);
     });
 
-    testWidgets('TASK-55: показывает название, описание и что взять — наступить', (tester) async {
+    testWidgets('показывает название, описание и что взять — наступить', (tester) async {
       await tester.pumpWidget(MaterialApp(
         locale: const Locale('ru'),
         localizationsDelegates: const [S.delegate, ...GlobalMaterialLocalizations.delegates],

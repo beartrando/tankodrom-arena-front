@@ -3,7 +3,7 @@ import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/presentation/bonus_visuals.dart';
 import 'package:front/features/game/presentation/weapon_visuals.dart';
 
-/// Категории лутбоксов по цвету (TASK-16).
+/// Категории лутбоксов по цвету.
 void main() {
   test('каждому бонусу назначена категория', () {
     expect({for (final k in BonusKind.values) k: BonusVisuals.category(k)}, {

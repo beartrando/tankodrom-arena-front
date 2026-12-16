@@ -6,7 +6,7 @@ import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/presentation/bonus_visuals.dart';
 import 'package:front/features/game/presentation/weapon_visuals.dart';
 
-/// Лутбоксы на арене (DODGEPOINT-38): содержимое видно издалека, и это не шар и
+/// Лутбоксы на арене: содержимое видно издалека, и это не шар и
 /// не коробка.
 ///  - Бонус — парящий кристалл цвета бонуса с гранями и его знаком внутри.
 ///  - Оружие — светящаяся печать: основное — золотой шестигранник в двойном кольце,
@@ -57,7 +57,7 @@ class LootArt {
   }
 
   /// Кристалл бонуса: вытянутый шестигранник с гранями и бликом, знак бонуса внутри.
-  /// Цвет кристалла — категория бонуса (TASK-16), знак — белый.
+  /// Цвет кристалла — категория бонуса, знак — белый.
   void _crystal(Canvas canvas, Offset c, double r, BonusKind bonus, double time) {
     final color = BonusVisuals.categoryColor(BonusVisuals.category(bonus));
     final sway = math.sin(time * 1.3) * 0.08;

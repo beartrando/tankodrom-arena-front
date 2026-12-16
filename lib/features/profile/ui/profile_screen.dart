@@ -288,7 +288,7 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
             ),
           ],
           const SizedBox(height: 16),
-          // TASK-59: статистика по боям
+          // статистика по боям
           const PlayerStatsCard(),
           const SizedBox(height: 24),
           ElevatedButton(

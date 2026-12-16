@@ -8,7 +8,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 import 'package:front/features/game/infrastructure/telemetry/network_telemetry.dart';
 
-/// Источники телеметрии игрового экрана (DODGEPOINT-32): кадры Flutter, тип
+/// Источники телеметрии игрового экрана: кадры Flutter, тип
 /// сети, устройство и уход приложения в фон. Живут, пока открыт экран битвы.
 class ClientTelemetryProbes {
   final NetworkTelemetry telemetry;

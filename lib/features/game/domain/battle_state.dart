@@ -9,24 +9,24 @@ enum BattleStatus { unknown, created, matched, ready, started, finished, cancell
 /// Состояние участника.
 enum ParticipantState { unknown, active, eliminated, left }
 
-/// Паттерн стрельбы оружия (DODGEPOINT-38).
+/// Паттерн стрельбы оружия.
 enum WeaponPattern { unknown, single, spread, triple, laser, rocketSalvo, doubleShot, cross, spiral, wave }
 
-/// Роль оружия: основное — автоогонь. Второстепенного нет (TASK-61).
+/// Роль оружия: основное — автоогонь. Второстепенного нет.
 enum WeaponRole { unknown, primary }
 
 /// Бонус из лутбокса.
-/// arenaGrow / arenaShrink (DODGEPOINT-39) — стена арены шире / уже, сразу для всех.
-/// weaponBoost (TASK-56) — усиление оружия: +1 сила (стрелку +1 урон снаряда, мечнику +1 меч).
+/// arenaGrow / arenaShrink — стена арены шире / уже, сразу для всех.
+/// weaponBoost — усиление оружия: +1 сила (стрелку +1 урон снаряда, мечнику +1 меч).
 enum BonusKind { unknown, heart, speed, fireRate, shield, multishot, blast, magnet, arenaGrow, arenaShrink, weaponBoost }
 
-/// Тип оружия (TASK-56): стрельба паттерном или вращающиеся мечи.
+/// Тип оружия: стрельба паттерном или вращающиеся мечи.
 enum WeaponType { shooting, swords }
 
 /// Редкость лутбокса и бонуса.
 enum Rarity { unknown, common, rare, epic }
 
-/// Оружие: паттерн и редкость; у мечей (TASK-56) паттерна нет.
+/// Оружие: паттерн и редкость; у мечей паттерна нет.
 class BattleWeapon {
   final WeaponPattern pattern;
   final Rarity rarity;
@@ -37,7 +37,7 @@ class BattleWeapon {
   bool get isSwords => type == WeaponType.swords;
 }
 
-/// Меч мечника (TASK-56): центр в координатах арены, угол на орбите и здоровье.
+/// Меч мечника: центр в координатах арены, угол на орбите и здоровье.
 class BattleSword {
   final Vec2 position;
   final double radius;
@@ -87,7 +87,7 @@ class BattleParticipant {
   final String? targetId;
   final Vec2 aim;
 
-  /// Направление стрельбы правым стиком (TASK-57), координаты арены; ноль — автоприцел.
+  /// Направление стрельбы правым стиком, координаты арены; ноль — автоприцел.
   final Vec2 fireDirection;
 
   /// Номер последнего принятого сервером управляющего пакета этого участника
@@ -98,13 +98,13 @@ class BattleParticipant {
   /// Действующие бонусы.
   final List<BattleEffect> effects;
 
-  /// Основное оружие — автоогонь (DODGEPOINT-38).
+  /// Основное оружие — автоогонь.
   final BattleWeapon? primary;
 
-  /// Сила оружия (TASK-56): стрелок — урон снаряда 1 + power, мечник — мечей 1 + power.
+  /// Сила оружия: стрелок — урон снаряда 1 + power, мечник — мечей 1 + power.
   final int power;
 
-  /// Мечи мечника (TASK-56); у стрелка пусто.
+  /// Мечи мечника; у стрелка пусто.
   final List<BattleSword> swords;
 
   const BattleParticipant({
@@ -151,7 +151,7 @@ class BattleProjectile {
   /// Каким паттерном выпущен — вид снаряда.
   final WeaponPattern pattern;
 
-  /// Урон (TASK-56): 1 + сила стрелка.
+  /// Урон: 1 + сила стрелка.
   final int damage;
 
   const BattleProjectile({
@@ -184,7 +184,7 @@ class BattleBeam {
   });
 }
 
-/// Лутбокс на карте: содержимое и редкость видны до подбора (DODGEPOINT-38) —
+/// Лутбокс на карте: содержимое и редкость видны до подбора —
 /// бонус (подбирается сам) или оружие с ролью (подбирается тапом).
 /// velocity — магнит тянет его к участнику.
 class BattlePickup {
@@ -197,7 +197,7 @@ class BattlePickup {
   final WeaponPattern weapon;
   final WeaponRole role;
 
-  /// Оружие-мечи (TASK-56).
+  /// Оружие-мечи.
   final WeaponType weaponType;
 
   const BattlePickup({
@@ -228,7 +228,7 @@ class BattleState {
   final List<BattleProjectile> projectiles;
   final List<BattlePickup> pickups;
 
-  /// Лучи лазеров (DODGEPOINT-38).
+  /// Лучи лазеров.
   final List<BattleBeam> beams;
 
   /// Когда снимок получен — подстраивает часы воспроизведения (BattleView).

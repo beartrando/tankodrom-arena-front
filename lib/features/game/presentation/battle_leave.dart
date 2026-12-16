@@ -1,6 +1,6 @@
 import 'package:front/features/game/presentation/battle_join_flow.dart';
 
-/// Явный выход (TASK-19): из какой битвы отправить HTTP battle/leave — единственный
+/// Явный выход: из какой битвы отправить HTTP battle/leave — единственный
 /// путь выхода клиента на любой стадии (очередь, подключение, идущая битва).
 /// null — выходить не из чего: битвы нет, она завершилась или игрок в ней уже не активен.
 String? battleToLeave({

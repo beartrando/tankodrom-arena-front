@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:front/features/game/domain/battle_state.dart';
 
-/// Категория лутбокса (TASK-16). Оружие — печать ([WeaponVisuals]), остальные — кристаллы.
+/// Категория лутбокса. Оружие — печать ([WeaponVisuals]), остальные — кристаллы.
 enum LootCategory { weapon, weaponModifier, characterModifier, arena }
 
-/// Цвета и значки способностей, бонусов и редкостей (DODGEPOINT-37). Свои
+/// Цвета и значки способностей, бонусов и редкостей. Свои
 /// ассеты: Material-значки и нарисованный магнит, без внешних картинок.
 abstract final class BonusVisuals {
-  /// Категория бонуса (TASK-16): модификаторы оружия, персонажа, арены.
+  /// Категория бонуса: модификаторы оружия, персонажа, арены.
   static LootCategory category(BonusKind kind) => switch (kind) {
     BonusKind.fireRate || BonusKind.multishot || BonusKind.blast || BonusKind.weaponBoost => LootCategory.weaponModifier,
     BonusKind.arenaGrow || BonusKind.arenaShrink => LootCategory.arena,

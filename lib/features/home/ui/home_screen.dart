@@ -46,7 +46,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           onPressed: () => Navigator.pushNamed(context, '/profile'),
         ),
         actions: [
-          // TASK-59: история боёв
+          // история боёв
           IconButton(
             key: const Key('historyButton'),
             icon: const Icon(Icons.history),
@@ -119,7 +119,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    // TASK-2: личная арена с ботами, которые не стреляют
+                    // личная арена с ботами, которые не стреляют
                     _SmallPlayButton(
                       key: const Key('playTraining'),
                       icon: Icons.track_changes,
@@ -127,7 +127,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       onPressed: () => Navigator.pushNamed(context, '/battle/training'),
                     ),
                     const SizedBox(height: 12),
-                    // TASK-21: своя арена без ботов
+                    // своя арена без ботов
                     _SmallPlayButton(
                       key: const Key('playNoBots'),
                       icon: Icons.person_outline,

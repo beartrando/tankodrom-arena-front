@@ -1,4 +1,4 @@
-package org.beartrando.dodgepoint
+package org.beartrando.tankodromarena
 
 import io.flutter.embedding.android.FlutterActivity
 

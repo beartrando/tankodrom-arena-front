@@ -27,7 +27,7 @@ class ServerLog {
     } catch (_) {
       // dotenv может быть не инициализирован — используем значение по умолчанию.
     }
-    return const HttpConfig(origin: 'https://dodgepoint.beartrando.org');
+    return const HttpConfig(origin: 'https://tankodrom-arena.beartrando.org');
   }
 
   static DeviceService? _deviceService;

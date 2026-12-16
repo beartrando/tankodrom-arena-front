@@ -1,6 +1,6 @@
 import 'package:front/domain/profile/value_objects/profile_avatar.dart';
 
-/// Ник и аватарка участников арены по profileId (DODGEPOINT-20). Заполняется
+/// Ник и аватарка участников арены по profileId. Заполняется
 /// экраном игры по мере загрузки профилей; рендер берёт отсюда то, что уже
 /// известно. Пока профиль не загружен — кружок без аватарки и без подписи.
 class ParticipantProfiles {

@@ -13,7 +13,7 @@ BattleState _state(Map<String, int> lives) => BattleConverter.fromProto(battle_p
         ..lives = e.value,
   ]));
 
-/// Метки урона (TASK-66).
+/// Метки урона.
 void main() {
   final t0 = DateTime(2026);
   DateTime at(int ms) => t0.add(Duration(milliseconds: ms));

@@ -45,7 +45,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
-    "appTitle": MessageLookupByLibrary.simpleMessage("Dodgepoint"),
+    "appTitle": MessageLookupByLibrary.simpleMessage("Tankodrom Arena"),
     "avatarGravatar": MessageLookupByLibrary.simpleMessage("Gravatar"),
     "avatarLabel": MessageLookupByLibrary.simpleMessage("Avatar"),
     "avatarNone": MessageLookupByLibrary.simpleMessage("Keiner"),
@@ -56,7 +56,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "battleReadyWait": MessageLookupByLibrary.simpleMessage(
       "Match bereit, einen Moment.",
     ),
-    "battleTitle": MessageLookupByLibrary.simpleMessage("Match: Dodgepoint"),
+    "battleTitle": MessageLookupByLibrary.simpleMessage("Match: Tankodrom Arena"),
     "battleUnavailable": MessageLookupByLibrary.simpleMessage(
       "Der Server antwortet nicht. Bitte versuche es erneut",
     ),

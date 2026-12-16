@@ -7,7 +7,7 @@ import 'package:front/infrastructure/storage/secure_storage.dart';
 ///
 /// Сохранённый ID используется, только если это UUID. Прежние версии клиента на
 /// Android сохраняли номер прошивки (`Build.ID`), общий для многих телефонов, —
-/// такой ID заменяется новым, без переноса аккаунта (TASK-1). ID с iOS
+/// такой ID заменяется новым, без переноса аккаунта. ID с iOS
 /// (`identifierForVendor`) и web — UUID и остаются как есть.
 class DeviceService {
   static const deviceIdKey = 'device.id';

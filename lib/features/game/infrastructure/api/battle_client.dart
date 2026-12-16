@@ -16,10 +16,10 @@ class BattleClient {
 
   /// Вход в бой и heartbeat очереди: битва, в которой игрок активен, иначе
   /// очередь matchmaking (поставить, подтвердить или принять в идущую битву).
-  /// [noBots] — кнопка «без ботов» (TASK-21): новая битва, куда боты не заходят;
-  /// [training] — тренировка (TASK-2): личная битва с ботами, которые не стреляют.
+  /// [noBots] — кнопка «без ботов»: новая битва, куда боты не заходят;
+  /// [training] — тренировка: личная битва с ботами, которые не стреляют.
   /// Оба флага уходят только с первым запросом, пока битвы ещё нет.
-  /// Игра сборки (TASK-60) уходит всегда: битвы разных игр не смешиваются.
+  /// Игра сборки уходит всегда: битвы разных игр не смешиваются.
   Future<BattleProperties?> init([String? battleId, bool noBots = false, bool training = false]) async {
     final response = await authorizedHttpClient.post(
       '/battle/init',
@@ -40,7 +40,7 @@ class BattleClient {
     return _properties(response);
   }
 
-  /// Явный выход из битвы на любой стадии (TASK-19).
+  /// Явный выход из битвы на любой стадии.
   Future<void> leave(String battleId) async {
     await authorizedHttpClient.post('/battle/leave', body: {'battleId': battleId});
   }

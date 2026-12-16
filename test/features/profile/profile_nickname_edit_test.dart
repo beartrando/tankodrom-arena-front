@@ -18,7 +18,7 @@ import 'package:front/features/profile/providers/my_profile_provider.dart';
 import 'package:front/features/profile/ui/profile_screen.dart';
 import 'package:front/infrastructure/localization/generated/l10n.dart';
 
-/// Смена никнейма в профиле (DODGEPOINT-21).
+/// Смена никнейма в профиле.
 Profile _profile(String nickname) => Profile(
       id: const ProfileId('p1'),
       nickname: ProfileNickname(nickname),

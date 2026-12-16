@@ -29,7 +29,7 @@ BattleState _snapshot({String id = 'b1', ParticipantState? me, BattleStatus stat
       receivedAt: DateTime.utc(2026),
     );
 
-/// TASK-34: «Заново» в ту же битву (TASK-33) — снимки до приёма engine не показываются.
+/// «Заново» в ту же битву — снимки до приёма engine не показываются.
 void main() {
   group('BattleSnapshotGate', () {
     test('Play Again into the same battle: stale eliminated snapshots are skipped until engine accepts and I am active', () {

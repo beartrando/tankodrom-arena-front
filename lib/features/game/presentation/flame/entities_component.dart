@@ -17,10 +17,10 @@ import 'package:front/features/game/presentation/participant_profiles.dart';
 Offset _o(Vec2 v) => Offset(v.x, v.y);
 
 /// Рисует объекты последнего снимка битвы: участников, снаряды (вид — по
-/// паттерну оружия), лучи лазеров, лутбоксы с видимым содержимым (LootArt,
-/// DODGEPOINT-38), выбранную цель, направление выстрела и щит. Если у участника есть аватарка,
+/// паттерну оружия), лучи лазеров, лутбоксы с видимым содержимым (LootArt),
+/// выбранную цель, направление выстрела и щит. Если у участника есть аватарка,
 /// она рисуется внутри кружка, а цвет «свой/враг» остаётся кольцом по краю;
-/// под кружком — ник (DODGEPOINT-20).
+/// под кружком — ник.
 class EntitiesComponent extends Component {
   final BattleView view;
 
@@ -38,7 +38,7 @@ class EntitiesComponent extends Component {
 
   /// Поворот выстрела при aim.x = ±1, радианы (параметр оружия на сервере, 45°).
 
-  /// Скорость вращения мечей, рад/с, и залипание к стику — как на сервере (TASK-56).
+  /// Скорость вращения мечей, рад/с, и залипание к стику — как на сервере.
   final double swordSpin;
   final double swordSticky;
 
@@ -110,7 +110,7 @@ class EntitiesComponent extends Component {
       );
     }
 
-    // Мечи (TASK-56) — и свои, и чужие, поверх участников.
+    // Мечи — и свои, и чужие, поверх участников.
     for (final p in state.participants) {
       if (!p.isActive || p.swords.isEmpty) continue;
       _renderSwords(canvas, p, view.extrapolate(p.position, p.velocity, now, key: p.profileId), now);
@@ -130,7 +130,7 @@ class EntitiesComponent extends Component {
     _renderDamage(canvas, state, now);
   }
 
-  /// Попадания (TASK-66): вспышка и «−N» на месте участника, поверх всего.
+  /// Попадания: вспышка и «−N» на месте участника, поверх всего.
   void _renderDamage(Canvas canvas, BattleState state, DateTime now) {
     for (final mark in _damageMarks.active(now)) {
       final p = state.participant(mark.profileId);

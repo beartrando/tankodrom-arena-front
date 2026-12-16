@@ -12,7 +12,7 @@ final battleDetailsProvider = FutureProvider.autoDispose
       (ref, battleId) => ref.watch(historyClientProvider).details(battleId),
     );
 
-/// Участники боя (TASK-59): ник, счётчики, итог. Боты не выделяются.
+/// Участники боя: ник, счётчики, итог. Боты не выделяются.
 class BattleDetailsScreen extends ConsumerWidget {
   final String battleId;
 

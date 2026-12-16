@@ -18,13 +18,13 @@ class _CapturingClient implements AuthorizedHttpClient {
 }
 
 void main() {
-  group('BattleClient.init: кнопка «без ботов» (TASK-21)', () {
+  group('BattleClient.init: кнопка «без ботов»', () {
     test('первый запрос без битвы — noBots в теле', () async {
       final http = _CapturingClient();
 
       await BattleClient(http).init(null, true);
 
-      expect(http.bodies.single, {'game': 'GAME_DODGEPOINT', 'noBots': true});
+      expect(http.bodies.single, {'game': 'GAME_TANKODROM_ARENA', 'noBots': true});
     });
 
     test('опрос с battleId — noBots не уходит', () async {
@@ -32,18 +32,18 @@ void main() {
 
       await BattleClient(http).init('b1', true);
 
-      expect(http.bodies.single, {'game': 'GAME_DODGEPOINT', 'battleId': 'b1'});
+      expect(http.bodies.single, {'game': 'GAME_TANKODROM_ARENA', 'battleId': 'b1'});
     });
 
-    test('тренировка (TASK-2): training только в первом запросе', () async {
+    test('тренировка: training только в первом запросе', () async {
       final http = _CapturingClient();
 
       await BattleClient(http).init(null, false, true);
       await BattleClient(http).init('b1', false, true);
 
       expect(http.bodies, [
-        {'game': 'GAME_DODGEPOINT', 'training': true},
-        {'game': 'GAME_DODGEPOINT', 'battleId': 'b1'},
+        {'game': 'GAME_TANKODROM_ARENA', 'training': true},
+        {'game': 'GAME_TANKODROM_ARENA', 'battleId': 'b1'},
       ]);
     });
 
@@ -52,11 +52,11 @@ void main() {
 
       await BattleClient(http).init();
 
-      expect(http.bodies.single, {'game': 'GAME_DODGEPOINT'});
+      expect(http.bodies.single, {'game': 'GAME_TANKODROM_ARENA'});
     });
   });
 
-  test('Spin Sword Arena (TASK-60): игра сборки уходит в каждом запросе входа', () async {
+  test('Spin Sword Arena: игра сборки уходит в каждом запросе входа', () async {
     final http = _CapturingClient();
 
     await BattleClient(http, game: AppGame.spinSword).init(null, false, true);
@@ -64,10 +64,10 @@ void main() {
     expect(http.bodies.single, {'game': 'GAME_SPIN_SWORD', 'training': true});
   });
 
-  test('игра сборки: по умолчанию Dodgepoint; spinswordarena — Spin Sword Arena', () {
-    expect(appGame, AppGame.dodgepoint);
+  test('игра сборки: по умолчанию Tankodrom Arena; spinswordarena — Spin Sword Arena', () {
+    expect(appGame, AppGame.tankodromArena);
     expect(AppGame.parse('spinswordarena'), AppGame.spinSword);
-    expect(AppGame.parse(''), AppGame.dodgepoint);
+    expect(AppGame.parse(''), AppGame.tankodromArena);
     expect(AppGame.spinSword.title, 'Spin Sword Arena');
   });
 }

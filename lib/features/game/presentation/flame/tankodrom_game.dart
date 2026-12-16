@@ -14,7 +14,7 @@ import 'package:front/features/game/presentation/participant_profiles.dart';
 /// Flame-хост арены: рисует последний снимок битвы. Камера следует за игроком.
 /// Игрок всегда в центре экрана, мир вращается так, что выбранная цель — вверху.
 /// Мир не симулирует — только отображает состояние от сервера.
-class DodgeGame extends FlameGame {
+class TankodromGame extends FlameGame {
   final BattleView view;
 
   /// Ник и аватарка участников, которые рисуются на их кружках.
@@ -34,7 +34,7 @@ class DodgeGame extends FlameGame {
   /// держится, пока сервер не прислал новую цель взамен выбывшей.
   String? _focusId;
 
-  DodgeGame({required this.view, required this.profiles});
+  TankodromGame({required this.view, required this.profiles});
 
   /// Текущий угол камеры: им ввод относительно экрана переводится в мировой.
   double get cameraAngle => _angle;

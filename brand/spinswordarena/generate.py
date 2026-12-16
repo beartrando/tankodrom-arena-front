@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Иконка и лого Spin Sword Arena (TASK-60).
+"""Иконка и лого Spin Sword Arena.
 
 Запуск из services/front: python3 brand/spinswordarena/generate.py
 Пишет:

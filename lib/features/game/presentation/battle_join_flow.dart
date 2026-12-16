@@ -26,7 +26,7 @@ enum BattleJoinStage {
   cancelled,
 
   /// Сервер не довёл вход до конца за [BattleJoinFlow.stallTimeout]: опрос остановлен,
-  /// игроку предлагается повторить (TASK-17).
+  /// игроку предлагается повторить.
   unavailable,
 }
 
@@ -91,7 +91,7 @@ class BattleJoinFlow {
     DateTime Function()? now,
   }) : _schedule = schedule ?? Timer.new,
        _now = now ?? DateTime.now {
-    // Переходы входа (TASK-34): по попытке и битве сопоставляются с логами
+    // Переходы входа: по попытке и битве сопоставляются с логами
     // matchmaking и engine (participant_admitted/joined); пишутся только смены стадии.
     stage.addListener(() => _logger.i('battle join: attempt=$_generation battleId=$_battleId stage=${stage.value.name}'));
   }

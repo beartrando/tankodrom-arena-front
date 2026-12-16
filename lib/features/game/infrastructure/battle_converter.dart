@@ -129,7 +129,7 @@ class BattleConverter {
       ..move = (battle_proto.Vec2()
         ..x = intent.move.x
         ..y = intent.move.y)
-      // Направление стрельбы правым стиком (TASK-57); aim (поворот к цели) не шлём.
+      // Направление стрельбы правым стиком; aim (поворот к цели) не шлём.
       ..fireDirection = (battle_proto.Vec2()
         ..x = intent.aim.x
         ..y = intent.aim.y)

@@ -4,7 +4,7 @@ import 'package:front/features/history/domain/battle_history.dart';
 import 'package:front/features/history/infrastructure/history_client.dart';
 import 'package:front/infrastructure/localization/generated/l10n.dart';
 
-/// Статистика игрока в профиле (TASK-59). Ошибка загрузки — блок не показывается.
+/// Статистика игрока в профиле. Ошибка загрузки — блок не показывается.
 class PlayerStatsCard extends ConsumerWidget {
   const PlayerStatsCard({super.key});
 

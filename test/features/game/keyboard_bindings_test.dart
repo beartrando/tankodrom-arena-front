@@ -31,7 +31,7 @@ void main() {
     });
   });
 
-  test('стрелки — правый стик (DODGEPOINT-37): ←/→ поворот, ↑/↓ заряд (экранные оси)', () {
+  test('стрелки — правый стик: ←/→ поворот, ↑/↓ заряд (экранные оси)', () {
     Vec2 aim(Set<LogicalKeyboardKey> keys) => KeyboardBindings.aim(keys);
 
     expect(aim({LogicalKeyboardKey.arrowLeft}).x, -1);
@@ -43,7 +43,7 @@ void main() {
     expect(aim({LogicalKeyboardKey.keyA, LogicalKeyboardKey.keyD}), Vec2.zero);
   });
 
-  test('дискретные действия: Tab — рейтинг, пробел — взять оружие (DODGEPOINT-38)', () {
+  test('дискретные действия: Tab — рейтинг, пробел — взять оружие', () {
     expect(KeyboardBindings.action(LogicalKeyboardKey.tab), GameKeyAction.toggleRating);
     expect(KeyboardBindings.action(LogicalKeyboardKey.space), GameKeyAction.pick);
     for (final key in [

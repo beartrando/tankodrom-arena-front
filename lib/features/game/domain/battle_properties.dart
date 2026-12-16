@@ -15,7 +15,7 @@ class BattleProperties {
   final double mapWidth;
   final double mapHeight;
 
-  /// Рейтинг битвы (DODGEPOINT-19): строки участников, которые сейчас в бою.
+  /// Рейтинг битвы: строки участников, которые сейчас в бою.
   final List<BattleRatingRow> rating;
 
   const BattleProperties({

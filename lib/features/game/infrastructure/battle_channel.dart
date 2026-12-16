@@ -26,7 +26,7 @@ class BattleChannel extends WebsocketConnection<BattleState> {
   final String profileId;
 
   /// Как часто отправлять отчёт телеметрии: раз в 5 с, чтобы по одной игре
-  /// набирались гистограммы (DODGEPOINT-32).
+  /// набирались гистограммы.
   static const Duration telemetryInterval = Duration(seconds: 5);
 
   /// Сколько неподтверждённых пакетов помнить для задержки подтверждения.
@@ -71,7 +71,7 @@ class BattleChannel extends WebsocketConnection<BattleState> {
   Uri getWsUri() {
     final uri = super.getWsUri();
 
-    // client — тип клиента для метрик streaming (DODGEPOINT-31): платформа.
+    // client — тип клиента для метрик streaming: платформа.
     return uri.replace(queryParameters: {
       ...uri.queryParameters,
       'profileId': profileId,
