@@ -6,7 +6,6 @@ import 'package:front/features/history/domain/battle_history.dart';
 import 'package:front/infrastructure/http/clients/authorized_http_client.dart';
 import 'package:front/infrastructure/http/providers/authorized_http_client_provider.dart';
 import 'package:front/infrastructure/proto/converters/timestamp_converter.dart';
-import 'package:front/app_game.dart';
 
 /// История боёв, детали боя и статистика игрока по HTTP (gateway).
 class HistoryClient {
@@ -15,17 +14,13 @@ class HistoryClient {
 
   final AuthorizedHttpClient http;
 
-  /// История и статистика — по игре сборки.
-  final AppGame game;
-
-  HistoryClient(this.http, {AppGame? game}) : game = game ?? appGame;
+  HistoryClient(this.http);
 
   Future<BattleHistoryPage> history({DateTime? before}) async {
     final response = await http.get(
       '/battle/history',
       query: {
         'limit': '$pageSize',
-      'game': game.wire,
         if (before != null) 'before': before.toUtc().toIso8601String(),
       },
     );
@@ -41,7 +36,7 @@ class HistoryClient {
   }
 
   Future<PlayerStats> stats() async {
-    final response = await http.get('/battle/stats', query: {'game': game.wire});
+    final response = await http.get('/battle/stats');
     return parseStats(response.body);
   }
 

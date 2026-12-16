@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:front/app_game.dart';
 import 'package:front/infrastructure/http/clients/authorized_http_client.dart';
 import 'package:front/infrastructure/http/models/http_response.dart';
 import 'package:front/features/history/domain/battle_history.dart';
@@ -61,16 +60,16 @@ class _CapturingHttp implements AuthorizedHttpClient {
 }
 
 void main() {
-  test('история и статистика — по игре сборки', () async {
+  test('история и статистика: запросы без игры', () async {
     final http = _CapturingHttp();
-    final client = HistoryClient(http, game: AppGame.spinSword);
+    final client = HistoryClient(http);
 
     await client.history();
     await client.stats();
 
-    expect(http.gets[0].$2!['game'], 'GAME_SPIN_SWORD');
+    expect(http.gets[0].$2!.containsKey('game'), isFalse);
     expect(http.gets[1].$1, '/battle/stats');
-    expect(http.gets[1].$2, {'game': 'GAME_SPIN_SWORD'});
+    expect(http.gets[1].$2, isNull);
   });
 
   group('разбор ответа gateway', () {

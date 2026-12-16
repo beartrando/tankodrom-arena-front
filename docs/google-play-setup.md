@@ -3,17 +3,17 @@
 
 создадим keystore
 
-rm keys/googlePlay/spinswordarena-game-key.jks
+rm keys/googlePlay/tankodromarena-game-key.jks
 
 keytool -genkeypair -v \
--keystore keys/googlePlay/spinswordarena-game-key.jks \
+-keystore keys/googlePlay/tankodromarena-game-key.jks \
 -keyalg RSA \
 -keysize 2048 \
 -validity 10000 \
 -alias game-key
 
 keytool -list -v \
--keystore keys/googlePlay/spinswordarena-game-key.jks \
+-keystore keys/googlePlay/tankodromarena-game-key.jks \
 -alias game-key
 
 
@@ -28,7 +28,7 @@ https://console.firebase.google.com/?utm_source=chatgpt.com
 3. В разделе Your apps найди Android-приложение.
 4. Если его ещё нет — нажми Add app → Android.
 
-положить  содержимое сюда keys/googlePlay/spinswordarena-google-play-key.json
+положить  содержимое сюда keys/googlePlay/tankodromarena-google-play-key.json
 
 
 
@@ -110,7 +110,7 @@ https://console.cloud.google.com/iam-admin/serviceaccounts?utm_source=chatgpt.co
 
 GOOGLE_PLAY_SERVICE_ACCOUNT
 
-положить  содержимое сюда secret/keys/googlePlay/spinswordarena-google-play-key.json
+положить  содержимое сюда secret/keys/googlePlay/tankodromarena-google-play-key.json
 
 Теперь добавляем Service Account в Google Play Console, чтобы он получил право публиковать Tankodrom Arena.
 1. Открой управление пользователями

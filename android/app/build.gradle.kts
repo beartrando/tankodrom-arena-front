@@ -1,6 +1,5 @@
 import java.util.Properties
 import java.io.FileInputStream
-import java.util.Base64
 
 plugins {
     id("com.android.application")
@@ -15,19 +14,6 @@ if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(FileInputStream(keystorePropertiesFile))
 }
 
-// Игра сборки: --dart-define=GAME=spinswordarena собирает Spin Sword Arena —
-// свой package id, название и иконки (оверлей brand/spinswordarena/android/res). Flutter
-// передаёт dart-define в Gradle свойством dart-defines: base64 через запятую.
-val dartDefines: Map<String, String> = (project.findProperty("dart-defines") as String?)
-    ?.split(",")
-    ?.mapNotNull {
-        val pair = String(Base64.getDecoder().decode(it)).split("=", limit = 2)
-        if (pair.size == 2) pair[0] to pair[1] else null
-    }
-    ?.toMap()
-    ?: emptyMap()
-val spinSword = dartDefines["GAME"] == "spinswordarena"
-
 android {
     namespace = "org.beartrando.tankodromarena"
     compileSdk = flutter.compileSdkVersion
@@ -39,8 +25,8 @@ android {
     }
 
     defaultConfig {
-        applicationId = if (spinSword) "org.beartrando.spinswordarena" else "org.beartrando.tankodromarena"
-        manifestPlaceholders["appLabel"] = if (spinSword) "Spin Sword Arena" else "Tankodrom Arena"
+        applicationId = "org.beartrando.tankodromarena"
+        manifestPlaceholders["appLabel"] = "Tankodrom Arena"
 
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
@@ -55,13 +41,6 @@ android {
             storePassword = keystoreProperties.getProperty("storePassword")
             storeFile = file(keystoreProperties.getProperty("storeFile"))
         }
-    }
-
-    // Ресурсы build type перекрывают main без конфликта дубликатов.
-    if (spinSword) {
-        sourceSets.maybeCreate("debug").res.srcDir("../../brand/spinswordarena/android/res")
-        sourceSets.maybeCreate("profile").res.srcDir("../../brand/spinswordarena/android/res")
-        sourceSets.maybeCreate("release").res.srcDir("../../brand/spinswordarena/android/res")
     }
 
     buildTypes {

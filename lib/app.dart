@@ -5,7 +5,6 @@ import 'package:front/infrastructure/localization/generated/l10n.dart';
 import 'package:front/infrastructure/localization/locale_provider.dart';
 import 'package:front/router.dart';
 import 'package:front/theme.dart';
-import 'package:front/app_game.dart';
 
 class MyApp extends ConsumerWidget {
   const MyApp({super.key});
@@ -16,7 +15,7 @@ class MyApp extends ConsumerWidget {
 
     return localeAsync.when(
       data: (locale) => MaterialApp(
-        onGenerateTitle: (context) => appGame.title,
+        onGenerateTitle: (context) => 'Tankodrom Arena',
         theme: appTheme,
         locale: locale,
         supportedLocales: S.delegate.supportedLocales,
