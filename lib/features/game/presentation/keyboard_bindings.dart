@@ -1,47 +1,64 @@
 import 'package:flutter/services.dart';
-import 'package:front/features/game/domain/vec2.dart';
+import 'package:front/features/game/domain/direction.dart';
 
 /// Дискретные действия с клавиатуры на экране битвы.
 enum GameKeyAction {
   /// Показать / скрыть рейтинг.
   toggleRating,
-
-  /// Взять оружие из лутбокса (как тап по правому джойстику).
-  pick,
 }
 
 /// Раскладка клавиатуры для десктопа и веба.
 ///
-/// | Клавиши            | Действие                                                    |
-/// |--------------------|-------------------------------------------------------------|
-/// | WASD               | движение (как левый джойстик)                               |
-/// | ← / →              | поворот выстрелов относительно цели (правый джойстик вбок), |
-/// |                    | плавно: удержание — до ±45° за 0.6 с (GameControls)         |
-/// | ↑ / ↓              | заряд способности вверх / вниз (правый джойстик), плавно    |
-/// | Пробел             | взять оружие из лутбокса (тап по правому джойстику)         |
-/// | Tab                | рейтинг                                                     |
+/// | Клавиши   | Действие                                              |
+/// |-----------|-------------------------------------------------------|
+/// | WASD      | движение в 4 стороны (как левый стик)                 |
+/// | стрелки   | огонь в 4 стороны, пока клавиша нажата (как тачпад)   |
+/// | Tab       | рейтинг                                               |
+///
+/// Нажато несколько клавиш одной группы — действует последняя нажатая; её
+/// отпустили — та из оставшихся, что раньше по порядку (вверх, вправо, вниз, влево).
 class KeyboardBindings {
   KeyboardBindings._();
 
   static final Map<LogicalKeyboardKey, GameKeyAction> _actions = {
     LogicalKeyboardKey.tab: GameKeyAction.toggleRating,
-    LogicalKeyboardKey.space: GameKeyAction.pick,
   };
 
-  /// Направление движения по WASD, длина ≤ 1.
-  static Vec2 move(Set<LogicalKeyboardKey> keys) => Vec2(
-    _axis(keys, LogicalKeyboardKey.keyA, LogicalKeyboardKey.keyD),
-    _axis(keys, LogicalKeyboardKey.keyW, LogicalKeyboardKey.keyS),
-  ).clampLength(1);
+  static final Map<LogicalKeyboardKey, Direction> moveKeys = {
+    LogicalKeyboardKey.keyW: Direction.up,
+    LogicalKeyboardKey.keyD: Direction.right,
+    LogicalKeyboardKey.keyS: Direction.down,
+    LogicalKeyboardKey.keyA: Direction.left,
+  };
 
-  /// Правый стик по стрелкам, экранные оси (y вниз), длина ≤ 1.
-  static Vec2 aim(Set<LogicalKeyboardKey> keys) => Vec2(
-    _axis(keys, LogicalKeyboardKey.arrowLeft, LogicalKeyboardKey.arrowRight),
-    _axis(keys, LogicalKeyboardKey.arrowUp, LogicalKeyboardKey.arrowDown),
-  ).clampLength(1);
+  static final Map<LogicalKeyboardKey, Direction> fireKeys = {
+    LogicalKeyboardKey.arrowUp: Direction.up,
+    LogicalKeyboardKey.arrowRight: Direction.right,
+    LogicalKeyboardKey.arrowDown: Direction.down,
+    LogicalKeyboardKey.arrowLeft: Direction.left,
+  };
 
-  static double _axis(Set<LogicalKeyboardKey> keys, LogicalKeyboardKey neg, LogicalKeyboardKey pos) =>
-      (keys.contains(pos) ? 1.0 : 0.0) - (keys.contains(neg) ? 1.0 : 0.0);
+  /// Направление движения: [keys] — нажатые сейчас, [pressed] — только что нажатая
+  /// (null — событие не нажатия), [current] — направление до события.
+  static Direction move(Set<LogicalKeyboardKey> keys, {LogicalKeyboardKey? pressed, Direction current = Direction.none}) =>
+      _pick(moveKeys, keys, pressed, current);
+
+  /// Направление огня по стрелкам — по тем же правилам, что и [move].
+  static Direction fire(Set<LogicalKeyboardKey> keys, {LogicalKeyboardKey? pressed, Direction current = Direction.none}) =>
+      _pick(fireKeys, keys, pressed, current);
+
+  static Direction _pick(
+    Map<LogicalKeyboardKey, Direction> group,
+    Set<LogicalKeyboardKey> keys,
+    LogicalKeyboardKey? pressed,
+    Direction current,
+  ) {
+    if (pressed != null && group.containsKey(pressed)) return group[pressed]!;
+
+    final held = [for (final e in group.entries) if (keys.contains(e.key)) e.value];
+    if (held.contains(current)) return current;
+    return held.isEmpty ? Direction.none : held.first;
+  }
 
   /// Действие для нажатой клавиши или null.
   static GameKeyAction? action(LogicalKeyboardKey key) => _actions[key];

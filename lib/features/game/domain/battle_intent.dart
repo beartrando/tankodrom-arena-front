@@ -1,23 +1,25 @@
-import 'package:front/features/game/domain/vec2.dart';
+import 'package:front/features/game/domain/direction.dart';
 
 /// Управляющее намерение игрока на ближайший срок (сервер держит его 1 с).
 /// Передаёт намерение, а не результат: результат рассчитывает сервер.
-/// Цель сервер выбирает сам — ближайший противник.
 class BattleIntent {
-  /// Направление движения (левый стик), длина ≤ 1.
-  final Vec2 move;
+  /// Левый стик: куда ехать; none — стоять.
+  final Direction move;
 
-  /// Правый стик стрелка: направление стрельбы в координатах арены,
-  /// длина ≤ 1; ноль — автоприцел по ближайшей цели (выбирает сервер).
-  /// Уходит в BattleIntent.fire_direction.
-  final Vec2 aim;
+  /// Правый тачпад: куда стрелять, пока палец на нём; none — не стрелять.
+  final Direction fire;
 
-  /// Тап по правому стику: взять оружие из лутбокса, которого
-  /// касается игрок. Уходит в одном пакете.
-  final bool pick;
-
-  const BattleIntent({this.move = Vec2.zero, this.aim = Vec2.zero, this.pick = false});
+  const BattleIntent({this.move = Direction.none, this.fire = Direction.none});
 
   /// Нет ввода. Пустое намерение отправляется только как сигнал остановки (IntentSender).
-  bool get isIdle => move.lengthSquared < 1e-6 && aim.lengthSquared < 1e-6 && !pick;
+  bool get isIdle => move == Direction.none && fire == Direction.none;
+
+  @override
+  bool operator ==(Object other) => other is BattleIntent && other.move == move && other.fire == fire;
+
+  @override
+  int get hashCode => Object.hash(move, fire);
+
+  @override
+  String toString() => 'BattleIntent(move: ${move.name}, fire: ${fire.name})';
 }

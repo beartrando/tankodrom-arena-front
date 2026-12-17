@@ -56,7 +56,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "battleReadyWait": MessageLookupByLibrary.simpleMessage(
       "Match bereit, einen Moment.",
     ),
-    "battleTitle": MessageLookupByLibrary.simpleMessage("Match: Tankodrom Arena"),
+    "battleTitle": MessageLookupByLibrary.simpleMessage(
+      "Match: Tankodrom Arena",
+    ),
     "battleUnavailable": MessageLookupByLibrary.simpleMessage(
       "Der Server antwortet nicht. Bitte versuche es erneut",
     ),
@@ -67,7 +69,6 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "detailsPlayer": MessageLookupByLibrary.simpleMessage("Spieler"),
     "detailsTitle": MessageLookupByLibrary.simpleMessage("Kampf"),
-    "draw": MessageLookupByLibrary.simpleMessage("Unentschieden"),
     "editProfile": MessageLookupByLibrary.simpleMessage("Profil bearbeiten"),
     "effects": MessageLookupByLibrary.simpleMessage("Effekte"),
     "emailInvalid": MessageLookupByLibrary.simpleMessage(
@@ -90,9 +91,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "gamePlayers": m1,
     "gameRating": MessageLookupByLibrary.simpleMessage("Rangliste"),
     "gameRestart": MessageLookupByLibrary.simpleMessage("Nochmal"),
-    "gameWeaponStepOn": MessageLookupByLibrary.simpleMessage(
-      "Drauftreten – Waffe wechselt",
-    ),
     "historyDealt": MessageLookupByLibrary.simpleMessage("Ausgeteilt"),
     "historyDuration": m2,
     "historyEliminations": MessageLookupByLibrary.simpleMessage(
@@ -114,12 +112,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "Nickname: 3–16 Zeichen, Buchstaben (A–Z), Ziffern, _ und -",
     ),
     "nicknameLabel": MessageLookupByLibrary.simpleMessage("Nickname"),
-    "notYourTurn": MessageLookupByLibrary.simpleMessage("Gegner ist am Zug"),
     "play": MessageLookupByLibrary.simpleMessage("Spielen"),
     "playAgain": MessageLookupByLibrary.simpleMessage("Nochmal spielen"),
     "playNoBots": MessageLookupByLibrary.simpleMessage("Ohne Bots"),
     "playTraining": MessageLookupByLibrary.simpleMessage("Training"),
-    "playWithAi": MessageLookupByLibrary.simpleMessage("Gegen KI spielen"),
     "profile": MessageLookupByLibrary.simpleMessage("Profil"),
     "profileExperience": m4,
     "profileId": m5,
@@ -149,51 +145,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "statsSurvived": MessageLookupByLibrary.simpleMessage("Überlebt"),
     "statsTitle": MessageLookupByLibrary.simpleMessage("Statistik"),
-    "versus": MessageLookupByLibrary.simpleMessage("gegen"),
     "vibration": MessageLookupByLibrary.simpleMessage("Vibration"),
-    "weaponCross": MessageLookupByLibrary.simpleMessage("Kreuz"),
-    "weaponCrossInfo": MessageLookupByLibrary.simpleMessage(
-      "Nach vorn, hinten und zu beiden Seiten",
-    ),
-    "weaponDouble": MessageLookupByLibrary.simpleMessage("Doppelt"),
-    "weaponDoubleInfo": MessageLookupByLibrary.simpleMessage(
-      "Zwei parallele Schüsse",
-    ),
-    "weaponLaser": MessageLookupByLibrary.simpleMessage("Laser"),
-    "weaponLaserInfo": MessageLookupByLibrary.simpleMessage(
-      "Strahl, der alle in der Linie trifft",
-    ),
-    "weaponRocketSalvo": MessageLookupByLibrary.simpleMessage("Raketensalve"),
-    "weaponRocketSalvoInfo": MessageLookupByLibrary.simpleMessage(
-      "Zielsuchende Raketen",
-    ),
-    "weaponSingle": MessageLookupByLibrary.simpleMessage("Einzelschuss"),
-    "weaponSingleInfo": MessageLookupByLibrary.simpleMessage(
-      "Ein Schuss direkt aufs Ziel",
-    ),
-    "weaponSpiral": MessageLookupByLibrary.simpleMessage("Spirale"),
-    "weaponSpiralInfo": MessageLookupByLibrary.simpleMessage(
-      "Schüsse fliegen spiralförmig",
-    ),
-    "weaponSpread": MessageLookupByLibrary.simpleMessage("Fächer"),
-    "weaponSpreadInfo": MessageLookupByLibrary.simpleMessage(
-      "Fächer aus fünf Schüssen",
-    ),
-    "weaponSwords": MessageLookupByLibrary.simpleMessage("Schwerter"),
-    "weaponSwordsInfo": MessageLookupByLibrary.simpleMessage(
-      "Schwerter kreisen um dich; der rechte Stick bremst sie in seiner Richtung",
-    ),
-    "weaponTriple": MessageLookupByLibrary.simpleMessage("Dreifach"),
-    "weaponTripleInfo": MessageLookupByLibrary.simpleMessage(
-      "Drei Schüsse im engen Fächer",
-    ),
-    "weaponWave": MessageLookupByLibrary.simpleMessage("Welle"),
-    "weaponWaveInfo": MessageLookupByLibrary.simpleMessage(
-      "Schüsse fliegen in Wellen",
-    ),
-    "winner": MessageLookupByLibrary.simpleMessage("Gewinner:"),
     "youLost": MessageLookupByLibrary.simpleMessage("Du hast verloren!"),
     "youWon": MessageLookupByLibrary.simpleMessage("Du hast gewonnen!"),
-    "yourTurn": MessageLookupByLibrary.simpleMessage("Du bist am Zug"),
   };
 }

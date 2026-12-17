@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:front/contracts/proto/battle.pb.dart' as battle_proto;
 import 'package:front/contracts/proto/common/ping.pb.dart';
 import 'package:front/contracts/proto/streaming.pb.dart' as streaming_proto;
+import 'package:front/features/game/domain/battle_grid.dart';
 import 'package:front/features/game/domain/battle_intent.dart';
 import 'package:front/features/game/domain/battle_properties.dart';
 import 'package:front/features/game/domain/battle_state.dart';
@@ -53,6 +54,9 @@ class BattleChannel extends WebsocketConnection<BattleState> {
   /// Свойства битв (карта): в снимках арены их нет.
   final Map<String, BattleProperties> properties = {};
 
+  /// Карта каждой битвы, собранная по снимкам: изменения следующего снимка ложатся на неё.
+  final Map<String, BattleGrid> _grids = {};
+
   Stream<BattleStartResult> get startResults => _startResults.stream;
 
   BattleChannel(super.config, this.profileId, super.accessToken, {NetworkTelemetry? telemetry})
@@ -89,7 +93,15 @@ class BattleChannel extends WebsocketConnection<BattleState> {
       } else if (response.hasBattle()) {
         telemetry.snapshot(response.battle.id, response.battle.tick);
         _observeBattle(response.battle);
-        safeAdd(BattleConverter.fromProto(response.battle, properties: properties[response.battle.id]));
+        final id = response.battle.id;
+        final state = BattleConverter.fromProto(
+          response.battle,
+          properties: properties[id],
+          previousGrid: _grids[id],
+        );
+        if (state.grid != null) _grids[id] = state.grid!;
+        if (state.isTerminal) _grids.remove(id);
+        safeAdd(state);
       } else if (response.hasStart()) {
         if (!_startResults.isClosed) {
           _startResults.add(BattleStartResult(response.start.battleId, response.start.accepted));

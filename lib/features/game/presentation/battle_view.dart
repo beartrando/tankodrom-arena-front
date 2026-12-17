@@ -7,7 +7,7 @@ import 'package:front/features/game/domain/vec2.dart';
 /// Наблюдатель сглаживания: что из работы [BattleView] видно
 /// игроку как рывки. Все колбэки необязательны.
 class BattleViewTelemetry {
-  /// Поправка позиции участника при новом снимке, ед; snapped — показана сразу.
+  /// Поправка позиции участника при новом снимке, клетки; snapped — показана сразу.
   final void Function(double distance, {required bool self, required bool snapped})? correction;
 
   /// Насколько отрисовка своего участника ушла от снимка, мс; clamped — упёрлась в предел.
@@ -62,8 +62,8 @@ class BattleView extends ValueNotifier<BattleState?> {
   /// За сколько секунд гаснет поправка позиции после нового снимка (в e раз).
   static const double correctionTau = 0.1;
 
-  /// Расхождение больше этого (ед) — не поправка, а перемещение: показываем сразу.
-  static const double snapDistance = 60;
+  /// Расхождение больше этого (клетки) — не поправка, а перемещение: показываем сразу.
+  static const double snapDistance = 3;
 
   /// Длительность шага, если сервер не прислал время мира (старый engine), с.
   static const double fallbackTickSeconds = 0.05;
@@ -86,11 +86,6 @@ class BattleView extends ValueNotifier<BattleState?> {
   final Map<String, _Correction> _corrections = {};
 
   BattleParticipant? get me => value?.participant(myId);
-
-  BattleParticipant? get target {
-    final targetId = me?.targetId;
-    return targetId == null ? null : value?.participant(targetId);
-  }
 
   /// Новый снимок. Снимок со старым номером шага отбрасывается.
   @override
@@ -142,7 +137,7 @@ class BattleView extends ValueNotifier<BattleState?> {
   }
 
   /// Сколько секунд прошло от снимка по часам воспроизведения (с ограничениями
-  /// экстраполяции); снимка нет — 0. Для вращения мечей.
+  /// экстраполяции); снимка нет — 0.
   double snapshotAge(DateTime now) {
     final state = value;
     if (state == null) return 0;

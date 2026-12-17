@@ -54,7 +54,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "battleReadyWait": MessageLookupByLibrary.simpleMessage(
       "Battle ready, wait a sec.",
     ),
-    "battleTitle": MessageLookupByLibrary.simpleMessage("Battle: Tankodrom Arena"),
+    "battleTitle": MessageLookupByLibrary.simpleMessage(
+      "Battle: Tankodrom Arena",
+    ),
     "battleUnavailable": MessageLookupByLibrary.simpleMessage(
       "The server is not responding. Please try again",
     ),
@@ -65,7 +67,6 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "detailsPlayer": MessageLookupByLibrary.simpleMessage("Player"),
     "detailsTitle": MessageLookupByLibrary.simpleMessage("Battle"),
-    "draw": MessageLookupByLibrary.simpleMessage("Draw"),
     "editProfile": MessageLookupByLibrary.simpleMessage("Edit profile"),
     "effects": MessageLookupByLibrary.simpleMessage("Effects"),
     "emailInvalid": MessageLookupByLibrary.simpleMessage("Enter a valid email"),
@@ -86,9 +87,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "gamePlayers": m1,
     "gameRating": MessageLookupByLibrary.simpleMessage("Rating"),
     "gameRestart": MessageLookupByLibrary.simpleMessage("Play again"),
-    "gameWeaponStepOn": MessageLookupByLibrary.simpleMessage(
-      "Step on it to switch weapons",
-    ),
     "historyDealt": MessageLookupByLibrary.simpleMessage("Dealt"),
     "historyDuration": m2,
     "historyEliminations": MessageLookupByLibrary.simpleMessage("Eliminated"),
@@ -108,12 +106,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "Nickname must be 3–16 characters: letters, digits, _ and -",
     ),
     "nicknameLabel": MessageLookupByLibrary.simpleMessage("Nickname"),
-    "notYourTurn": MessageLookupByLibrary.simpleMessage("Not your turn"),
     "play": MessageLookupByLibrary.simpleMessage("Play"),
     "playAgain": MessageLookupByLibrary.simpleMessage("Play again"),
     "playNoBots": MessageLookupByLibrary.simpleMessage("No bots"),
     "playTraining": MessageLookupByLibrary.simpleMessage("Training"),
-    "playWithAi": MessageLookupByLibrary.simpleMessage("Play with AI"),
     "profile": MessageLookupByLibrary.simpleMessage("Profile"),
     "profileExperience": m4,
     "profileId": m5,
@@ -139,51 +135,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "statsHitsTaken": MessageLookupByLibrary.simpleMessage("Hits taken"),
     "statsSurvived": MessageLookupByLibrary.simpleMessage("Survived"),
     "statsTitle": MessageLookupByLibrary.simpleMessage("Statistics"),
-    "versus": MessageLookupByLibrary.simpleMessage("vs"),
     "vibration": MessageLookupByLibrary.simpleMessage("Vibration"),
-    "weaponCross": MessageLookupByLibrary.simpleMessage("Cross"),
-    "weaponCrossInfo": MessageLookupByLibrary.simpleMessage(
-      "Forward, back and to both sides",
-    ),
-    "weaponDouble": MessageLookupByLibrary.simpleMessage("Double"),
-    "weaponDoubleInfo": MessageLookupByLibrary.simpleMessage(
-      "Two parallel shots",
-    ),
-    "weaponLaser": MessageLookupByLibrary.simpleMessage("Laser"),
-    "weaponLaserInfo": MessageLookupByLibrary.simpleMessage(
-      "A beam that hits everyone in line",
-    ),
-    "weaponRocketSalvo": MessageLookupByLibrary.simpleMessage("Rocket Salvo"),
-    "weaponRocketSalvoInfo": MessageLookupByLibrary.simpleMessage(
-      "Homing rockets",
-    ),
-    "weaponSingle": MessageLookupByLibrary.simpleMessage("Single"),
-    "weaponSingleInfo": MessageLookupByLibrary.simpleMessage(
-      "One shot straight at the target",
-    ),
-    "weaponSpiral": MessageLookupByLibrary.simpleMessage("Spiral"),
-    "weaponSpiralInfo": MessageLookupByLibrary.simpleMessage(
-      "Shots spiral outward",
-    ),
-    "weaponSpread": MessageLookupByLibrary.simpleMessage("Spread"),
-    "weaponSpreadInfo": MessageLookupByLibrary.simpleMessage(
-      "A fan of five shots",
-    ),
-    "weaponSwords": MessageLookupByLibrary.simpleMessage("Swords"),
-    "weaponSwordsInfo": MessageLookupByLibrary.simpleMessage(
-      "Swords spin around you; the right stick sets where they slow down",
-    ),
-    "weaponTriple": MessageLookupByLibrary.simpleMessage("Triple"),
-    "weaponTripleInfo": MessageLookupByLibrary.simpleMessage(
-      "Three shots in a narrow fan",
-    ),
-    "weaponWave": MessageLookupByLibrary.simpleMessage("Wave"),
-    "weaponWaveInfo": MessageLookupByLibrary.simpleMessage(
-      "Shots fly in a wave",
-    ),
-    "winner": MessageLookupByLibrary.simpleMessage("Winner:"),
     "youLost": MessageLookupByLibrary.simpleMessage("You lost!"),
     "youWon": MessageLookupByLibrary.simpleMessage("You won!"),
-    "yourTurn": MessageLookupByLibrary.simpleMessage("Your turn"),
   };
 }

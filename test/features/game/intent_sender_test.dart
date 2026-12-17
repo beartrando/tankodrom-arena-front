@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:front/features/game/domain/battle_intent.dart';
+import 'package:front/features/game/domain/direction.dart';
 import 'package:front/features/game/domain/vec2.dart';
 import 'package:front/features/game/presentation/game_controls.dart';
 import 'package:front/features/game/presentation/intent_sender.dart';
@@ -157,27 +158,15 @@ void main() {
     expect(sender.isStopping, isTrue);
   });
 
-  test('правый стик без движения — тоже ввод: намерения идут, отпускание — сигнал остановки', () {
-    controls.rightStick = const Vec2(0, -1);
+  test('огонь без движения — тоже ввод: намерения идут, палец отпущен — сигнал остановки', () {
+    controls.firePad = const Vec2(0, -1);
     sender.flush();
 
-    expect(sent.single.aim.y, -1);
+    expect(sent.single, const BattleIntent(fire: Direction.up));
 
-    controls.rightStick = Vec2.zero;
+    controls.firePad = null;
     sender.flush();
 
     expect(sent.last.isIdle, isTrue);
-  });
-
-  test('тап «взять» уходит сразу и один раз', () {
-    controls.requestPick();
-
-    expect(sent, hasLength(1));
-    expect(sent.single.pick, isTrue);
-
-    hold();
-    sender.flush();
-
-    expect(sent.last.pick, isFalse);
   });
 }

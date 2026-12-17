@@ -4,40 +4,27 @@ import 'dart:ui';
 import 'package:flame/components.dart';
 import 'package:flame/game.dart';
 import 'package:front/features/game/presentation/battle_view.dart';
-import 'package:front/features/game/presentation/camera_rotation.dart';
 import 'package:front/features/game/presentation/flame/arena_component.dart';
 import 'package:front/features/game/presentation/flame/entities_component.dart';
 import 'package:front/features/game/presentation/flame/game_palette.dart';
-import 'package:front/features/game/presentation/flame/offscreen_target_indicator.dart';
 import 'package:front/features/game/presentation/participant_profiles.dart';
 
-/// Flame-хост арены: рисует последний снимок битвы. Камера следует за игроком.
-/// Игрок всегда в центре экрана, мир вращается так, что выбранная цель — вверху.
-/// Мир не симулирует — только отображает состояние от сервера.
+/// Flame-хост арены: рисует последний снимок битвы. Камера следует за своим
+/// танком и не вращается — север всегда сверху. Карта больше экрана: по
+/// короткой стороне видно [visibleCells] клеток. Мир не симулирует — только
+/// отображает состояние от сервера.
 class TankodromGame extends FlameGame {
   final BattleView view;
 
-  /// Ник и аватарка участников, которые рисуются на их кружках.
+  /// Ники участников, которые рисуются над танками.
   final ParticipantProfiles profiles;
 
-  /// Сколько мировых единиц помещается по короткой стороне экрана.
-  static const double visibleWorldSize = 800;
+  /// Сколько клеток помещается по короткой стороне экрана.
+  static const double visibleCells = 14;
 
   late final PositionComponent _cameraAnchor;
 
-  double _angle = 0;
-
-  /// Поворот за целью: быстро за той же, плавно — к новому сопернику.
-  final _turn = CameraTurn();
-
-  /// Враг, на которого сейчас ориентирована камера (обычно — текущая цель);
-  /// держится, пока сервер не прислал новую цель взамен выбывшей.
-  String? _focusId;
-
   TankodromGame({required this.view, required this.profiles});
-
-  /// Текущий угол камеры: им ввод относительно экрана переводится в мировой.
-  double get cameraAngle => _angle;
 
   @override
   Color backgroundColor() => GamePalette.background;
@@ -47,20 +34,11 @@ class TankodromGame extends FlameGame {
     _cameraAnchor = PositionComponent();
     world.addAll([
       ArenaComponent(view: view),
-      EntitiesComponent(view, profiles: profiles, cameraAngle: () => _angle, zoom: () => camera.viewfinder.zoom),
+      EntitiesComponent(view, profiles: profiles, zoom: () => camera.viewfinder.zoom),
       _cameraAnchor,
     ]);
     camera.viewfinder.anchor = Anchor.center;
     camera.follow(_cameraAnchor, snap: true);
-    camera.viewport.add(
-      OffscreenTargetIndicator(
-        view: view,
-        zoom: () => camera.viewfinder.zoom,
-        angle: () => _angle,
-        anchor: () => camera.viewfinder.anchor,
-        viewportSize: () => camera.viewport.virtualSize,
-      ),
-    );
   }
 
   @override
@@ -68,38 +46,19 @@ class TankodromGame extends FlameGame {
     super.onGameResize(size);
     final shortest = math.min(size.x, size.y);
     if (shortest > 0) {
-      camera.viewfinder.zoom = shortest / visibleWorldSize;
+      camera.viewfinder.zoom = shortest / (visibleCells * WorldScale.cell);
     }
   }
 
   @override
   void update(double dt) {
     final me = view.me;
+    final state = view.value;
     if (me != null) {
-      final now = DateTime.now();
-      final p = view.extrapolate(me.position, me.velocity, now, key: me.profileId);
-      _cameraAnchor.position.setValues(p.x, p.y);
-
-      // Текущая цель — вверху; цели нет — прежний враг камеры или ближайший.
-      final enemy = CameraRotation.focusEnemy(
-        me.position,
-        me.profileId,
-        view.value?.participants ?? const [],
-        targetId: me.targetId,
-        currentId: _focusId,
-      );
-      _focusId = enemy?.profileId;
-      final desired = enemy == null
-          ? null
-          : CameraRotation.targetUpAngle(
-              p,
-              view.extrapolate(enemy.position, enemy.velocity, now, key: enemy.profileId),
-            );
-
-      // Без врагов угол сохраняется; первый угол ставится сразу (CameraTurn).
-      _angle = _turn.update(_focusId, desired, dt);
-
-      camera.viewfinder.angle = _angle;
+      final p = view.extrapolate(me.position, me.velocity, DateTime.now(), key: me.profileId);
+      _cameraAnchor.position.setValues(p.x * WorldScale.cell, p.y * WorldScale.cell);
+    } else if (state != null && state.mapWidth > 0) {
+      _cameraAnchor.position.setValues(state.mapWidth * WorldScale.cell / 2, state.mapHeight * WorldScale.cell / 2);
     }
     super.update(dt);
   }

@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:front/domain/profile/value_objects/profile_id.dart';
 import 'package:front/features/game/domain/battle_state.dart';
+import 'package:front/features/game/domain/direction.dart';
 import 'package:front/features/game/domain/vec2.dart';
 import 'package:front/features/game/infrastructure/api/battle_client.dart';
 import 'package:front/features/game/infrastructure/api/battle_client_provider.dart';
@@ -24,11 +25,8 @@ import 'package:front/features/game/presentation/battle_rating_poller.dart';
 import 'package:front/features/game/ui/widgets/rating_table.dart';
 import 'package:front/features/game/domain/battle_rating.dart';
 import 'package:front/features/game/ui/widgets/arena_canvas.dart';
-import 'package:front/features/game/ui/widgets/primary_weapon_badge.dart';
-import 'package:front/features/game/ui/widgets/effects_bar.dart';
 import 'package:front/features/game/ui/widgets/game_hud.dart';
 import 'package:front/features/game/ui/widgets/game_over_panel.dart';
-import 'package:front/features/game/ui/widgets/weapon_pick_prompt.dart';
 import 'package:front/features/game/ui/widgets/virtual_joystick.dart';
 import 'package:front/features/game/ui/widgets/waiting_panel.dart';
 import 'package:front/features/profile/providers/profile_provider.dart';
@@ -112,6 +110,10 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
 
   int? _lastLives;
 
+  /// Направления с клавиатуры: последняя нажатая клавиша группы важнее.
+  Direction _keyboardMove = Direction.none;
+  Direction _keyboardFire = Direction.none;
+
   BattleChannel get _channel => widget.channel;
 
   @override
@@ -141,7 +143,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
     )..start();
     _gate = BattleSnapshotGate(_channel.profileId);
     _game = TankodromGame(view: _view, profiles: _profiles);
-    _controls.cameraAngle = () => _game.cameraAngle;
+    _controls.turret = () => _view.me?.turret ?? Direction.up;
     _music = ref.read(musicControllerProvider)..play();
 
     _client = ref.read(battleClientProvider);
@@ -271,15 +273,16 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
   // Клавиатура для десктопа и веба — раскладка в KeyboardBindings.
   KeyEventResult _onKey(FocusNode node, KeyEvent event) {
     final keys = HardwareKeyboard.instance.logicalKeysPressed;
-    _controls.keyboardMove = KeyboardBindings.move(keys);
-    _controls.keyboardAim = KeyboardBindings.aim(keys);
+    final pressed = event is KeyDownEvent ? event.logicalKey : null;
+    _keyboardMove = KeyboardBindings.move(keys, pressed: pressed, current: _keyboardMove);
+    _keyboardFire = KeyboardBindings.fire(keys, pressed: pressed, current: _keyboardFire);
+    _controls.keyboardMove = _keyboardMove;
+    _controls.keyboardFire = _keyboardFire;
 
     if (event is KeyDownEvent) {
       switch (KeyboardBindings.action(event.logicalKey)) {
         case GameKeyAction.toggleRating:
           if (_playing) setState(() => _showRating = !_showRating);
-        case GameKeyAction.pick:
-          if (_playing) _controls.requestPick();
         case null:
           break;
       }
@@ -296,7 +299,11 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
       autofocus: true,
       onKeyEvent: _onKey,
       onFocusChange: (focused) {
-        if (!focused) _controls.releaseKeyboard();
+        if (!focused) {
+          _keyboardMove = Direction.none;
+          _keyboardFire = Direction.none;
+          _controls.releaseKeyboard();
+        }
       },
       child: Stack(
         fit: StackFit.expand,
@@ -350,6 +357,9 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
                   GameHud(
                     players: battle.activeCount,
                     lives: me.lives,
+                    shells: me.shells,
+                    burst: me.burst,
+                    reloading: me.isReloading(DateTime.now()),
                     onBack: _exit,
                     onRating: () => setState(() => _showRating = !_showRating),
                   ),
@@ -404,14 +414,9 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
     );
   }
 
-  /// Левый джойстик — движение, правый — стрельба: вбок —
-  /// поворот выстрелов относительно цели, вверх / вниз — заряд способностей,
-  /// оружие берётся касанием лутбокса (в тренировке над стиком — описание).
-  /// У правого края — шкалы заряда с оружием, вверху — действующие бонусы.
+  /// Слева — стик движения в 4 стороны, справа — тачпад огня: палец на нём —
+  /// огонь в сторону отклонения пальца (без отклонения — по башне), отпущен — огня нет.
   Widget _buildControls(BattleParticipant me) {
-    // Описание оружия — только в тренировке.
-    final weapon = widget.training ? WeaponPickPrompt.nearby(me, _view.value?.pickups ?? const []) : null;
-
     return SafeArea(
       child: LayoutBuilder(
         builder: (context, constraints) {
@@ -423,7 +428,10 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
                 bottom: 0,
                 width: constraints.maxWidth / 2,
                 height: zoneHeight,
-                child: VirtualJoystick(onChanged: (o) => _controls.leftStick = Vec2(o.dx, o.dy)),
+                child: VirtualJoystick(
+                  key: const ValueKey('moveStick'),
+                  onChanged: (o) => _controls.leftStick = Vec2(o.dx, o.dy),
+                ),
               ),
               Positioned(
                 right: 0,
@@ -431,31 +439,10 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
                 width: constraints.maxWidth / 2,
                 height: zoneHeight,
                 child: VirtualJoystick(
-                  key: const ValueKey('rightStick'),
+                  key: const ValueKey('firePad'),
                   color: Colors.amberAccent,
-                  onChanged: (o) => _controls.rightStick = Vec2(o.dx, o.dy),
-                  onTap: _controls.requestPick,
-                ),
-              ),
-              if (weapon != null)
-                Positioned(
-                  right: 40,
-                  bottom: zoneHeight + 8,
-                  child: WeaponPickPrompt(key: const ValueKey('weaponPickPrompt'), pickup: weapon),
-                ),
-              if (me.primary case final primary?)
-                Positioned(
-                  right: 8,
-                  bottom: zoneHeight / 2 - 11,
-                  child: PrimaryWeaponBadge(weapon: primary, power: me.power),
-                ),
-              Positioned(
-                left: 12,
-                right: 12,
-                top: 52,
-                child: Align(
-                  alignment: Alignment.topCenter,
-                  child: EffectsBar(effects: me.effects, now: DateTime.now()),
+                  onChanged: (o) => _controls.firePad = Vec2(o.dx, o.dy),
+                  onRelease: () => _controls.firePad = null,
                 ),
               ),
             ],

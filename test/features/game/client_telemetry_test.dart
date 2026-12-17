@@ -1,6 +1,7 @@
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:front/features/game/domain/battle_state.dart';
+import 'package:front/features/game/domain/direction.dart';
 import 'package:front/features/game/domain/vec2.dart';
 import 'package:front/features/game/infrastructure/telemetry/client_telemetry_probes.dart';
 import 'package:front/features/game/infrastructure/telemetry/network_telemetry.dart';
@@ -118,19 +119,18 @@ void main() {
           state: ParticipantState.active,
           connected: true,
           position: Vec2(x, 0),
-          velocity: const Vec2(100, 0),
-          radius: 18,
+          moving: true,
+          hull: Direction.right,
+          speed: 5,
           lives: 5,
           invulnerableUntil: null,
-          targetId: null,
-          aim: Vec2.zero,
         );
 
-    BattleState snapshot(int tick, double receivedAt, {double meX = 0, double otherX = 500}) => BattleState(
+    BattleState snapshot(int tick, double receivedAt, {double meX = 0, double otherX = 10}) => BattleState(
           id: 'b',
           status: BattleStatus.started,
-          mapWidth: 2000,
-          mapHeight: 2000,
+          mapWidth: 26,
+          mapHeight: 26,
           participants: [participant('me', meX), participant('other', otherX)],
           projectiles: const [],
           pickups: const [],
@@ -168,19 +168,20 @@ void main() {
     }
 
     test('поправка участника при новом снимке; большая — прыжок', () {
-      view.value = snapshot(1, 0.1, meX: 5, otherX: 505);
+      view.value = snapshot(1, 0.1, meX: 0.5, otherX: 10);
       show(0.1);
-      // Свой — на 3 ед правее ожидаемого, другой — на 100 ед (телепорт).
-      view.value = snapshot(2, 0.15, meX: 13, otherX: 610);
+      // За шаг 50 мс танк проезжает 0,25 клетки. Свой — на 1 клетку правее
+      // ожидаемого, другой — на 5 клеток (телепорт, больше snapDistance).
+      view.value = snapshot(2, 0.15, meX: 1.75, otherX: 15.25);
       show(0.15);
 
       expect(corrections, hasLength(2));
       final self = corrections.firstWhere((c) => c.$2);
       final other = corrections.firstWhere((c) => !c.$2);
 
-      expect(self.$1, closeTo(3, 1e-6));
+      expect(self.$1, closeTo(1, 1e-6));
       expect(self.$3, isFalse);
-      expect(other.$1, closeTo(100, 1e-6));
+      expect(other.$1, closeTo(5, 1e-6));
       expect(other.$3, isTrue);
     });
 
@@ -231,7 +232,7 @@ void main() {
 
       controls.leftStick = Vec2.zero;
       sender.flush(); // сигнал остановки — не ввод
-      controls.rightStick = const Vec2(0, -1); // правый стик после покоя — новое касание
+      controls.firePad = const Vec2(0, -1); // тачпад огня после покоя — новое касание
       sender.flush();
 
       expect(latencies, hasLength(2));

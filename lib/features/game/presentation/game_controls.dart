@@ -1,51 +1,37 @@
 import 'package:front/features/game/domain/battle_intent.dart';
+import 'package:front/features/game/domain/direction.dart';
 import 'package:front/features/game/domain/vec2.dart';
-import 'package:front/features/game/presentation/camera_rotation.dart';
 
 /// Состояние ввода: экранные контролы и клавиатура пишут, отправитель намерений читает.
 ///
-/// Левый стик — движение относительно экрана (переводится в мировое по углу камеры).
-/// Правый стик стрелка — направление стрельбы относительно экрана
-/// (переводится в мировое по углу камеры); в мёртвой зоне [fireDeadZone] или
-/// отпущен — автоприцел по ближайшей цели (выбирает сервер). Разовое действие
-/// одно — тап по правому стику «взять оружие» ([requestPick]).
-///
-/// Стрелки (правый стик с клавиатуры) действуют плавно: удержание
-/// доводит отклонение до упора за [keyboardAimRampUp] с; отпускание возвращает
-/// в центр за [keyboardAimRampDown] с.
+/// Камера не вращается, поэтому стороны экрана — стороны мира (вверх — север).
+///  - Левый стик — движение в 4 стороны: по большей оси отклонения; в мёртвой
+///    зоне [moveDeadZone] — стоять.
+///  - Правый тачпад — огонь, пока палец на нём: в сторону отклонения пальца
+///    от точки касания; без заметного отклонения ([fireDeadZone]) — куда смотрит
+///    башня ([turret]). Палец отпущен — огня нет.
+///  - Клавиатура: направления движения и огня ([keyboardMove], [keyboardFire]).
 class GameControls {
-  /// Сколько секунд удержания стрелки до полного отклонения.
-  static const double keyboardAimRampUp = 0.6;
+  /// Отклонение левого стика меньше этого — стоять.
+  static const double moveDeadZone = 0.25;
 
-  /// За сколько секунд отклонение с клавиатуры возвращается из упора в центр.
-  static const double keyboardAimRampDown = 0.2;
-
-  /// Отклонение правого стика меньше этого — направления стрельбы нет (тап «взять»
-  /// не должен сбивать прицел).
-  static const double fireDeadZone = 0.2;
+  /// Отклонение пальца на тачпаде огня меньше этого — огонь по башне.
+  static const double fireDeadZone = 0.3;
 
   /// Монотонные часы, мс (в тестах подменяются).
   final int Function() _nowMs;
 
   GameControls({int Function()? nowMs}) : _nowMs = nowMs ?? (() => _clock.elapsedMilliseconds);
 
-  /// Вызывается при тапе «взять»: отправитель шлёт пакет сразу, не дожидаясь таймера.
-  void Function()? onPick;
+  /// Куда сейчас смотрит башня своего танка (по снимку).
+  Direction Function() turret = () => Direction.up;
 
-  bool _pick = false;
+  Direction _stick = Direction.none;
 
-  /// Текущий угол камеры (мир повёрнут так, что цель вверху); 0 — без поворота.
-  double Function() cameraAngle = () => 0;
-
-  Vec2 _leftStick = Vec2.zero;
-  Vec2 _rightStick = Vec2.zero;
-  Vec2 _keyboardMove = Vec2.zero;
-  /// Куда тянут нажатые стрелки.
-  Vec2 _keyboardAim = Vec2.zero;
-
-  /// Текущее плавное отклонение с клавиатуры и когда оно пересчитано (мс).
-  Vec2 _keyboardAimSmooth = Vec2.zero;
-  int? _keyboardAimAt;
+  /// Отклонение на тачпаде огня; null — палец не на тачпаде.
+  Vec2? _pad;
+  Direction _keyboardMove = Direction.none;
+  Direction _keyboardFire = Direction.none;
 
   /// Монотонные часы для задержки ввода, мс.
   static final Stopwatch _clock = Stopwatch()..start();
@@ -53,15 +39,12 @@ class GameControls {
   /// Когда начался ввод, ещё не ушедший в пакет (мс по [_clock]); null — такого нет.
   int? _inputStartedAt;
 
-  /// Ввод появился после покоя — отметить начало ввода.
-  void _inputStarted() => _inputStartedAt ??= _nowMs();
-
   bool get _idle =>
-      _leftStick == Vec2.zero && _keyboardMove == Vec2.zero && _rightStick == Vec2.zero && _keyboardAim == Vec2.zero;
+      _stick == Direction.none && _pad == null && _keyboardMove == Direction.none && _keyboardFire == Direction.none;
 
-  void _set(Vec2 value, void Function(Vec2) assign) {
-    if (_idle && value != Vec2.zero) _inputStarted();
-    assign(value);
+  void _set(bool active, void Function() assign) {
+    if (_idle && active) _inputStartedAt ??= _nowMs();
+    assign();
   }
 
   /// Задержка от начала ввода до отправки пакета, мс; забирает
@@ -72,77 +55,49 @@ class GameControls {
     return startedAt == null ? null : _nowMs() - startedAt;
   }
 
-  /// Левый стик, экранные оси (x вправо, y вниз).
-  set leftStick(Vec2 v) => _set(v, (v) => _leftStick = v);
-
-  /// Правый стик, экранные оси (x вправо, y вниз).
-  set rightStick(Vec2 v) => _set(v, (v) => _rightStick = v);
-
-  set keyboardMove(Vec2 v) => _set(v, (v) => _keyboardMove = v);
-
-  /// Правый стик с клавиатуры (куда тянут нажатые стрелки), экранные оси.
-  /// Отклонение догоняет его плавно ([keyboardAimRampUp]).
-  set keyboardAim(Vec2 v) => _set(v, (v) {
-        if (_keyboardAim == Vec2.zero && _keyboardAimSmooth == Vec2.zero) _keyboardAimAt = _nowMs();
-        _keyboardAim = v;
-      });
-
-  /// Плавное отклонение с клавиатуры на сейчас: к цели — со скоростью разгона,
-  /// к центру (отпускание, смена стороны) — со скоростью возврата.
-  Vec2 _smoothKeyboardAim() {
-    final now = _nowMs();
-    final dt = (now - (_keyboardAimAt ?? now)) / 1000;
-    _keyboardAimAt = now;
-    double step(double current, double target) {
-      final away = target != 0 && (current == 0 || current.sign == target.sign) && target.abs() > current.abs();
-      final rate = away ? 1 / keyboardAimRampUp : 1 / keyboardAimRampDown;
-      final next = current + (target - current).sign * rate * dt;
-      return (target - current).abs() <= rate * dt ? target : next;
-    }
-
-    _keyboardAimSmooth = Vec2(step(_keyboardAimSmooth.x, _keyboardAim.x), step(_keyboardAimSmooth.y, _keyboardAim.y));
-    return _keyboardAimSmooth;
+  /// Левый стик, экранные оси (x вправо, y вниз), длина ≤ 1.
+  set leftStick(Vec2 v) {
+    final d = Direction.of(v, deadZone: moveDeadZone);
+    _set(d != Direction.none, () => _stick = d);
   }
 
-  /// Тап «взять оружие»: уходит в ближайшем намерении один раз.
-  void requestPick() {
-    if (_idle) _inputStarted();
-    _pick = true;
-    onPick?.call();
+  /// Тачпад огня: отклонение пальца (экранные оси, длина ≤ 1); null — палец отпущен.
+  set firePad(Vec2? v) => _set(v != null, () => _pad = v);
+
+  set keyboardMove(Direction d) => _set(d != Direction.none, () => _keyboardMove = d);
+
+  set keyboardFire(Direction d) => _set(d != Direction.none, () => _keyboardFire = d);
+
+  /// Куда стрелять с тачпада сейчас; none — палец отпущен.
+  Direction get _padFire {
+    final pad = _pad;
+    if (pad == null) return Direction.none;
+    final d = Direction.of(pad, deadZone: fireDeadZone);
+    return d == Direction.none ? turret() : d;
   }
 
-  /// Намерение на ближайший срок; тап «взять» забирается.
+  /// Намерение на ближайший срок: экранные контролы важнее клавиатуры.
   BattleIntent takeIntent() {
-    final keyboard = _smoothKeyboardAim();
-    // Мёртвая зона — только у экранного стика: у стрелок дрожания нет, разгон плавный.
-    final stick = _rightStick.length < fireDeadZone ? Vec2.zero : _rightStick;
-    final aim = _rightStick != Vec2.zero ? stick : keyboard;
-    final pick = _pick;
-    _pick = false;
-
+    final fire = _padFire;
     return BattleIntent(
-      pick: pick,
-      move: CameraRotation.screenToWorld((_leftStick + _keyboardMove).clampLength(1), cameraAngle()),
-      aim: CameraRotation.screenToWorld(aim.clampLength(1), cameraAngle()),
+      move: _stick != Direction.none ? _stick : _keyboardMove,
+      fire: fire != Direction.none ? fire : _keyboardFire,
     );
   }
 
   /// Клавиатура больше не доставляет события (фокус ушёл с экрана битвы, окно
-  /// свернули): отпускание клавиш не придёт — движение и прицел с клавиатуры
-  /// сбрасываются, иначе игрок продолжал бы ехать сам. Экранные стики не трогаются.
+  /// свернули): отпускание клавиш не придёт — движение и огонь с клавиатуры
+  /// сбрасываются, иначе игрок продолжал бы ехать сам. Экранные контролы не трогаются.
   void releaseKeyboard() {
-    _keyboardMove = Vec2.zero;
-    _keyboardAim = Vec2.zero;
-    _keyboardAimSmooth = Vec2.zero;
+    _keyboardMove = Direction.none;
+    _keyboardFire = Direction.none;
   }
 
   void reset() {
-    _leftStick = Vec2.zero;
-    _rightStick = Vec2.zero;
-    _keyboardMove = Vec2.zero;
-    _keyboardAim = Vec2.zero;
-    _keyboardAimSmooth = Vec2.zero;
-    _pick = false;
+    _stick = Direction.none;
+    _pad = null;
+    _keyboardMove = Direction.none;
+    _keyboardFire = Direction.none;
     _inputStartedAt = null;
   }
 }

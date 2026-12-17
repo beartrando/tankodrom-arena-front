@@ -1,7 +1,9 @@
 import 'package:front/contracts/proto/battle.pb.dart' as battle_proto;
+import 'package:front/features/game/domain/battle_grid.dart';
 import 'package:front/features/game/domain/battle_intent.dart';
 import 'package:front/features/game/domain/battle_properties.dart';
 import 'package:front/features/game/domain/battle_state.dart';
+import 'package:front/features/game/domain/direction.dart';
 import 'package:front/features/game/domain/vec2.dart';
 import 'package:front/features/game/domain/battle_rating.dart';
 import 'package:front/infrastructure/proto/converters/timestamp_converter.dart';
@@ -12,15 +14,24 @@ class BattleConverter {
 
   static const _timestamp = TimestampConverter();
 
-  /// Снимок арены. Карты в снимке нет — она берётся из свойств битвы.
-  static BattleState fromProto(battle_proto.BattleObject battle, {BattleProperties? properties, DateTime? receivedAt}) {
+  /// Снимок арены. Карта собирается по снимкам: клетки снимка (ключевой кадр
+  /// или изменения) ложатся на [previousGrid] — карту прошлого снимка этой битвы.
+  /// Размер карты — из сетки, без неё — из свойств битвы.
+  static BattleState fromProto(
+    battle_proto.BattleObject battle, {
+    BattleProperties? properties,
+    DateTime? receivedAt,
+    BattleGrid? previousGrid,
+  }) {
     final received = receivedAt ?? DateTime.now();
+    final grid = BattleGrid.merge(previousGrid, battle.hasGrid() ? gridUpdate(battle.grid) : null);
 
     return BattleState(
       id: battle.id,
       status: _status(battle.status),
-      mapWidth: properties?.mapWidth ?? 0,
-      mapHeight: properties?.mapHeight ?? 0,
+      mapWidth: grid?.width.toDouble() ?? properties?.mapWidth ?? 0,
+      mapHeight: grid?.height.toDouble() ?? properties?.mapHeight ?? 0,
+      grid: grid,
       participants: [
         for (final p in battle.participants)
           BattleParticipant(
@@ -28,35 +39,17 @@ class BattleConverter {
             state: _participantState(p.state),
             connected: p.connected,
             position: _vec(p.position),
-            velocity: _vec(p.velocity),
-            radius: p.radius,
             lives: p.lives,
             invulnerableUntil: p.hasInvulnerableUntil() ? _timestamp.from(p.invulnerableUntil) : null,
-            targetId: p.targetId.isEmpty ? null : p.targetId,
-            aim: _vec(p.aim),
-            fireDirection: _vec(p.fireDirection),
             lastIntentSeq: p.lastIntentSeq,
-            effects: [
-              for (final e in p.effects)
-                BattleEffect(
-                  kind: _bonus(e.kind),
-                  rarity: _rarity(e.rarity),
-                  until: _timestamp.from(e.until),
-                  charges: e.charges,
-                ),
-            ],
-            primary: p.hasPrimary() ? _weapon(p.primary) : null,
-            power: p.power,
-            swords: [
-              for (final s in p.swords)
-                BattleSword(
-                  position: _vec(s.position),
-                  radius: s.radius,
-                  health: s.health,
-                  maxHealth: s.maxHealth,
-                  angle: s.angle,
-                ),
-            ],
+            size: p.size > 0 ? p.size : 2,
+            hull: direction(p.hull, fallback: Direction.up),
+            turret: direction(p.turret, fallback: direction(p.hull, fallback: Direction.up)),
+            moving: p.moving,
+            speed: p.speed,
+            shells: p.shells,
+            burst: p.burst,
+            reloadUntil: p.hasReloadUntil() ? _timestamp.from(p.reloadUntil) : null,
           ),
       ],
       projectiles: [
@@ -67,19 +60,7 @@ class BattleConverter {
             position: _vec(p.position),
             velocity: _vec(p.velocity),
             radius: p.radius,
-            pattern: _pattern(p.pattern),
-            damage: p.damage == 0 ? 1 : p.damage,
-          ),
-      ],
-      beams: [
-        for (final b in battle.beams)
-          BattleBeam(
-            id: b.id,
-            ownerId: b.ownerId,
-            from: _vec(b.from),
-            to: _vec(b.to),
-            width: b.width,
-            until: _timestamp.from(b.until),
+            direction: direction(p.direction),
           ),
       ],
       pickups: [
@@ -89,11 +70,7 @@ class BattleConverter {
             position: _vec(p.position),
             radius: p.radius,
             rarity: _rarity(p.rarity),
-            velocity: _vec(p.velocity),
             bonus: _bonus(p.bonus),
-            weapon: _pattern(p.weapon),
-            role: _role(p.role),
-            weaponType: _type(p.weaponType),
           ),
       ],
       receivedAt: received,
@@ -102,6 +79,18 @@ class BattleConverter {
       arenaRadius: battle.arenaRadius,
     );
   }
+
+  /// Клетки сетки из снимка.
+  static GridUpdate gridUpdate(battle_proto.BattleGrid grid) => GridUpdate(
+    width: grid.width,
+    height: grid.height,
+    revision: grid.revision,
+    keyframe: grid.keyframe,
+    baseRevision: grid.baseRevision,
+    cells: [
+      for (final c in grid.cells) GridCellUpdate(c.index, _cellKind(c.kind), c.bricks),
+    ],
+  );
 
   static BattleProperties propertiesFromProto(battle_proto.BattleProperties properties) {
     return BattleProperties(
@@ -126,51 +115,38 @@ class BattleConverter {
 
   static battle_proto.BattleIntent intentToProto(BattleIntent intent) {
     return battle_proto.BattleIntent()
-      ..move = (battle_proto.Vec2()
-        ..x = intent.move.x
-        ..y = intent.move.y)
-      // Направление стрельбы правым стиком; aim (поворот к цели) не шлём.
-      ..fireDirection = (battle_proto.Vec2()
-        ..x = intent.aim.x
-        ..y = intent.aim.y)
-      ..pick = intent.pick;
+      ..moveDirection = directionToProto(intent.move)
+      ..fireDirection = directionToProto(intent.fire);
   }
 
-  static BattleWeapon _weapon(battle_proto.BattleWeapon w) =>
-      BattleWeapon(_pattern(w.pattern), _rarity(w.rarity), _type(w.type));
-
-  static WeaponType _type(battle_proto.WeaponType type) =>
-      type == battle_proto.WeaponType.WEAPON_TYPE_SWORDS ? WeaponType.swords : WeaponType.shooting;
-
-  static WeaponPattern _pattern(battle_proto.WeaponPattern pattern) => switch (pattern) {
-    battle_proto.WeaponPattern.PATTERN_SINGLE => WeaponPattern.single,
-    battle_proto.WeaponPattern.PATTERN_SPREAD => WeaponPattern.spread,
-    battle_proto.WeaponPattern.PATTERN_TRIPLE => WeaponPattern.triple,
-    battle_proto.WeaponPattern.PATTERN_LASER => WeaponPattern.laser,
-    battle_proto.WeaponPattern.PATTERN_ROCKET_SALVO => WeaponPattern.rocketSalvo,
-    battle_proto.WeaponPattern.PATTERN_DOUBLE => WeaponPattern.doubleShot,
-    battle_proto.WeaponPattern.PATTERN_CROSS => WeaponPattern.cross,
-    battle_proto.WeaponPattern.PATTERN_SPIRAL => WeaponPattern.spiral,
-    battle_proto.WeaponPattern.PATTERN_WAVE => WeaponPattern.wave,
-    _ => WeaponPattern.unknown,
+  static battle_proto.Direction directionToProto(Direction direction) => switch (direction) {
+    Direction.up => battle_proto.Direction.DIRECTION_UP,
+    Direction.right => battle_proto.Direction.DIRECTION_RIGHT,
+    Direction.down => battle_proto.Direction.DIRECTION_DOWN,
+    Direction.left => battle_proto.Direction.DIRECTION_LEFT,
+    Direction.none => battle_proto.Direction.DIRECTION_NONE,
   };
 
-  static WeaponRole _role(battle_proto.WeaponRole role) => switch (role) {
-    battle_proto.WeaponRole.WEAPON_PRIMARY => WeaponRole.primary,
-    _ => WeaponRole.unknown,
+  static Direction direction(battle_proto.Direction direction, {Direction fallback = Direction.none}) =>
+      switch (direction) {
+        battle_proto.Direction.DIRECTION_UP => Direction.up,
+        battle_proto.Direction.DIRECTION_RIGHT => Direction.right,
+        battle_proto.Direction.DIRECTION_DOWN => Direction.down,
+        battle_proto.Direction.DIRECTION_LEFT => Direction.left,
+        _ => fallback,
+      };
+
+  static CellKind _cellKind(battle_proto.CellKind kind) => switch (kind) {
+    battle_proto.CellKind.CELL_BRICK => CellKind.brick,
+    battle_proto.CellKind.CELL_METAL => CellKind.metal,
+    _ => CellKind.empty,
   };
 
   static BonusKind _bonus(battle_proto.BonusKind kind) => switch (kind) {
     battle_proto.BonusKind.BONUS_HEART => BonusKind.heart,
-    battle_proto.BonusKind.BONUS_SPEED => BonusKind.speed,
-    battle_proto.BonusKind.BONUS_FIRE_RATE => BonusKind.fireRate,
-    battle_proto.BonusKind.BONUS_SHIELD => BonusKind.shield,
-    battle_proto.BonusKind.BONUS_MULTISHOT => BonusKind.multishot,
-    battle_proto.BonusKind.BONUS_BLAST => BonusKind.blast,
-    battle_proto.BonusKind.BONUS_MAGNET => BonusKind.magnet,
+    battle_proto.BonusKind.BONUS_SHELL => BonusKind.shell,
     battle_proto.BonusKind.BONUS_ARENA_GROW => BonusKind.arenaGrow,
     battle_proto.BonusKind.BONUS_ARENA_SHRINK => BonusKind.arenaShrink,
-    battle_proto.BonusKind.BONUS_WEAPON_BOOST => BonusKind.weaponBoost,
     _ => BonusKind.unknown,
   };
 

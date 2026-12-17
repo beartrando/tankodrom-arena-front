@@ -1,34 +1,34 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:front/features/game/domain/battle_state.dart';
+import 'package:front/features/game/domain/direction.dart';
 import 'package:front/features/game/domain/vec2.dart';
 import 'package:front/features/game/presentation/battle_view.dart';
 
 /// Отрисовка по шкале времени мира.
 void main() {
-  const speed = 130.0; // ед/с вдоль X
+  const speed = 6.5; // клеток/с вдоль X
   final t0 = DateTime.utc(2026, 1, 1);
   DateTime at(double seconds) => t0.add(Duration(microseconds: (seconds * 1e6).round()));
 
   /// Снимок шага [tick]: объект движется равномерно, мир на момент tick × 50 мс.
-  BattleState snapshot(int tick, double receivedAt, {String id = 'b1', double? x, Vec2? velocity}) {
+  BattleState snapshot(int tick, double receivedAt, {String id = 'b1', double? x, bool moving = true}) {
     final world = tick * 0.05;
     return BattleState(
       id: id,
       status: BattleStatus.started,
-      mapWidth: 2000,
-      mapHeight: 2000,
+      mapWidth: 26,
+      mapHeight: 26,
       participants: [
         BattleParticipant(
           profileId: 'p',
           state: ParticipantState.active,
           connected: true,
           position: Vec2(x ?? speed * world, 0),
-          velocity: velocity ?? const Vec2(speed, 0),
-          radius: 18,
+          moving: moving,
+          hull: Direction.right,
+          speed: speed,
           lives: 5,
           invulnerableUntil: null,
-          targetId: null,
-          aim: Vec2.zero,
         ),
       ],
       projectiles: const [],
@@ -128,8 +128,8 @@ void main() {
     final zero = BattleState(
       id: 'b1',
       status: BattleStatus.started,
-      mapWidth: 2000,
-      mapHeight: 2000,
+      mapWidth: 26,
+      mapHeight: 26,
       participants: snapshot(10, 0.6).participants,
       projectiles: const [],
       pickups: const [],
@@ -167,7 +167,7 @@ void main() {
     final beforeX = smoothX(0.7); // экстраполяция по старой скорости
 
     // Снимок 12 (мир 0.6) пришёл в 0.7: объект на самом деле остановился в 0.55.
-    view.value = snapshot(12, 0.7, x: speed * 0.55, velocity: Vec2.zero);
+    view.value = snapshot(12, 0.7, x: speed * 0.55, moving: false);
 
     final justAfter = smoothX(0.7);
     final settled = smoothX(1.5);

@@ -7,11 +7,13 @@ import 'package:flutter/material.dart';
 /// [onChanged] receives the deflection with screen axes (x right, y down),
 /// each component in -1..1 and total length ≤ 1.
 ///
-/// [onTap] — a short touch without noticeable deflection (pick up
-/// a weapon with the right stick).
+/// [onTap] — a short touch without noticeable deflection.
+/// [onRelease] — the finger left the zone (after the final zero [onChanged]):
+/// the fire touchpad stops firing.
 class VirtualJoystick extends StatefulWidget {
   final ValueChanged<Offset> onChanged;
   final VoidCallback? onTap;
+  final VoidCallback? onRelease;
   final double radius;
   final Alignment idleAlignment;
   final Color color;
@@ -21,6 +23,7 @@ class VirtualJoystick extends StatefulWidget {
     super.key,
     required this.onChanged,
     this.onTap,
+    this.onRelease,
     this.radius = 56,
     this.idleAlignment = const Alignment(0, 0.35),
     this.color = Colors.white,
@@ -75,6 +78,7 @@ class _VirtualJoystickState extends State<VirtualJoystick> {
       _knob = Offset.zero;
     });
     widget.onChanged(Offset.zero);
+    widget.onRelease?.call();
   }
 
   @override

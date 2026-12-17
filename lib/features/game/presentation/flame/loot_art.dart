@@ -4,18 +4,11 @@ import 'dart:ui';
 import 'package:flutter/material.dart' show HSLColor, IconData, TextPainter, TextSpan, TextStyle, TextDirection;
 import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/presentation/bonus_visuals.dart';
-import 'package:front/features/game/presentation/weapon_visuals.dart';
 
-/// Лутбоксы на арене: содержимое видно издалека, и это не шар и
-/// не коробка.
-///  - Бонус — парящий кристалл цвета бонуса с гранями и его знаком внутри.
-///  - Оружие — светящаяся печать: основное — золотой шестигранник в двойном кольце,
-///    второстепенное — бирюзовый ромб в одинарном; внутри — схема паттерна стрельбы.
-///  - Редкость — цвет ореола и вращающихся колец; у редкого и эпического вокруг
-///    кружат искры (3 и 6).
+/// Лутбоксы на арене: содержимое видно издалека.
+///  - Бонус — парящий кристалл цвета категории (танку / арене) с его знаком внутри.
+///  - Редкость — цвет ореола; у редкого и эпического вокруг кружат искры (3 и 6).
 /// Каждый лутбокс покачивается со своей фазой, чтобы россыпь не двигалась строем.
-/// Стоит низом вниз экрана при любом повороте камеры: рисунок поворачивается на
-/// [paint] angle (угол камеры), как аватарки и ники.
 class LootArt {
   final Map<int, TextPainter> _icons = {};
 
@@ -36,11 +29,7 @@ class LootArt {
 
     _aura(canvas, center, r, rarity, time, phase);
 
-    if (pickup.isWeapon) {
-      _sigil(canvas, p, r, pickup, rarity, time + phase);
-    } else {
-      _crystal(canvas, p, r, pickup.bonus, time + phase);
-    }
+    _crystal(canvas, p, r, pickup.bonus, time + phase);
 
     _sparkles(canvas, p, r, pickup.rarity, rarity, time + phase);
   }
@@ -112,53 +101,7 @@ class LootArt {
     canvas.restore();
   }
 
-  /// Печать оружия: кольца редкости, щит роли, схема паттерна.
-  void _sigil(Canvas canvas, Offset c, double r, BattlePickup pickup, Color rarity, double time) {
-    final primary = pickup.role == WeaponRole.primary;
-    final roleColor = WeaponVisuals.role(pickup.role);
-
-    _dashedRing(canvas, c, r * 1.25, rarity, time * 0.9, primary ? 10 : 8);
-    if (primary) _dashedRing(canvas, c, r * 1.45, roleColor.withValues(alpha: 0.7), -time * 0.6, 14);
-
-    final shape = Path();
-    final sides = primary ? 6 : 4;
-    final radius = r * (primary ? 1.05 : 1.1);
-    for (var i = 0; i < sides; i++) {
-      final a = -math.pi / 2 + i * 2 * math.pi / sides;
-      final v = c + Offset(math.cos(a), math.sin(a)) * radius;
-      i == 0 ? shape.moveTo(v.dx, v.dy) : shape.lineTo(v.dx, v.dy);
-    }
-    shape.close();
-
-    canvas.drawPath(shape, Paint()..color = const Color(0xDD10161F));
-    canvas.drawPath(
-      shape,
-      Paint()
-        ..color = roleColor
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2.2,
-    );
-    if (pickup.isSwords) {
-      WeaponVisuals.paintSwordsGlyph(canvas, c, r * 1.25, roleColor);
-    } else {
-      WeaponVisuals.paintGlyph(canvas, c, r * 1.25, pickup.weapon, roleColor);
-    }
-  }
-
-  void _dashedRing(Canvas canvas, Offset c, double radius, Color color, double angle, int dashes) {
-    final paint = Paint()
-      ..color = color
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2
-      ..strokeCap = StrokeCap.round;
-    final rect = Rect.fromCircle(center: c, radius: radius);
-    final step = 2 * math.pi / dashes;
-    for (var i = 0; i < dashes; i++) {
-      canvas.drawArc(rect, angle + i * step, step * 0.55, false, paint);
-    }
-  }
-
-  /// Искры вокруг редкого (3) и эпического (6) лутбокса.
+  /// Искры редкости: у редкого 3, у эпического 6 кружат вокруг кристалла.
   void _sparkles(Canvas canvas, Offset c, double r, Rarity rarity, Color color, double time) {
     final count = switch (rarity) {
       Rarity.rare => 3,
@@ -187,13 +130,9 @@ class LootArt {
     }
   }
 
-  /// Знак бонуса белым: значок Material, магнит — нарисованный.
+  /// Знак бонуса белым: значок Material.
   void _bonusSign(Canvas canvas, Offset c, double size, BonusKind bonus) {
     final icon = BonusVisuals.icon(bonus);
-    if (icon == null) {
-      BonusVisuals.paintMagnet(canvas, Rect.fromCenter(center: c, width: size * 0.9, height: size * 0.9), const Color(0xFFFFFFFF));
-      return;
-    }
     final painter = _icon(icon, size);
     painter.paint(canvas, c - Offset(painter.width / 2, painter.height / 2));
   }

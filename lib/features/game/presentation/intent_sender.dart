@@ -58,10 +58,7 @@ class IntentSender {
     required this.acknowledgedSeq,
     this.onInputLatency,
     this.interval = const Duration(milliseconds: 100),
-  }) {
-    // Тап «взять оружие» уходит сразу.
-    controls.onPick = flush;
-  }
+  });
 
   /// Сигнал остановки ещё повторяется.
   bool get isStopping => _stopping;

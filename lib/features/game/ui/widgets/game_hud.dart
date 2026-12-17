@@ -2,16 +2,31 @@ import 'package:flutter/material.dart';
 import 'package:front/features/game/presentation/flame/game_palette.dart';
 import 'package:front/infrastructure/localization/generated/l10n.dart';
 
-/// Верхняя панель: назад, число игроков на арене, рейтинг, жизни.
+/// Верхняя панель: назад, число игроков на арене, рейтинг, снаряды в очереди
+/// (идёт перезарядка — значок тусклый), жизни.
 class GameHud extends StatelessWidget {
   final int players;
   final int lives;
+
+  /// Снарядов осталось и в полной очереди; [reloading] — идёт перезарядка.
+  final int shells;
+  final int burst;
+  final bool reloading;
   final VoidCallback onBack;
 
   /// Показать/скрыть таблицу рейтинга.
   final VoidCallback onRating;
 
-  const GameHud({super.key, required this.players, required this.lives, required this.onBack, required this.onRating});
+  const GameHud({
+    super.key,
+    required this.players,
+    required this.lives,
+    this.shells = 0,
+    this.burst = 0,
+    this.reloading = false,
+    required this.onBack,
+    required this.onRating,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +57,15 @@ class GameHud extends StatelessWidget {
                 onPressed: onRating,
               ),
               const SizedBox(width: 8),
-              const Icon(Icons.favorite, color: GamePalette.pickup),
+              Icon(
+                Icons.keyboard_double_arrow_up,
+                key: const ValueKey('shellsIcon'),
+                color: GamePalette.playerShot.withValues(alpha: reloading ? 0.4 : 1),
+              ),
+              const SizedBox(width: 4),
+              Text('$shells/$burst', key: const ValueKey('shells'), style: style),
+              const SizedBox(width: 12),
+              const Icon(Icons.favorite, color: Color(0xFFEC407A)),
               const SizedBox(width: 6),
               Text('$lives', style: style),
               const SizedBox(width: 12),

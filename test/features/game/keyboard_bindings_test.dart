@@ -1,61 +1,48 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:front/features/game/domain/vec2.dart';
+import 'package:front/features/game/domain/direction.dart';
 import 'package:front/features/game/presentation/keyboard_bindings.dart';
 
-/// Раскладка клавиатуры на экране битвы.
 void main() {
-  group('движение — WASD', () {
-    test('направления', () {
-      final cases = {
-        LogicalKeyboardKey.keyW: [0, -1],
-        LogicalKeyboardKey.keyS: [0, 1],
-        LogicalKeyboardKey.keyA: [-1, 0],
-        LogicalKeyboardKey.keyD: [1, 0],
-      };
-      for (final e in cases.entries) {
-        final v = KeyboardBindings.move({e.key});
-        expect([v.x, v.y], e.value, reason: e.key.keyLabel);
-      }
-    });
+  const w = LogicalKeyboardKey.keyW;
+  const a = LogicalKeyboardKey.keyA;
+  const s = LogicalKeyboardKey.keyS;
+  const d = LogicalKeyboardKey.keyD;
 
-    test('диагональ нормирована, противоположные гасят друг друга', () {
-      expect(KeyboardBindings.move({LogicalKeyboardKey.keyW, LogicalKeyboardKey.keyD}).length, closeTo(1, 1e-9));
-      final v = KeyboardBindings.move({LogicalKeyboardKey.keyA, LogicalKeyboardKey.keyD});
-      expect([v.x, v.y], [0, 0]);
-    });
-
-    test('стрелки не двигают', () {
-      final v = KeyboardBindings.move({LogicalKeyboardKey.arrowUp, LogicalKeyboardKey.arrowLeft});
-      expect([v.x, v.y], [0, 0]);
-    });
+  test('WASD — движение в 4 стороны', () {
+    expect(KeyboardBindings.move({w}, pressed: w), Direction.up);
+    expect(KeyboardBindings.move({d}, pressed: d), Direction.right);
+    expect(KeyboardBindings.move({s}, pressed: s), Direction.down);
+    expect(KeyboardBindings.move({a}, pressed: a), Direction.left);
+    expect(KeyboardBindings.move({}), Direction.none);
   });
 
-  test('стрелки — правый стик: ←/→ поворот, ↑/↓ заряд (экранные оси)', () {
-    Vec2 aim(Set<LogicalKeyboardKey> keys) => KeyboardBindings.aim(keys);
+  test('последняя нажатая клавиша важнее; её отпустили — оставшаяся', () {
+    var current = KeyboardBindings.move({w}, pressed: w);
+    current = KeyboardBindings.move({w, d}, pressed: d, current: current);
+    expect(current, Direction.right);
 
-    expect(aim({LogicalKeyboardKey.arrowLeft}).x, -1);
-    expect(aim({LogicalKeyboardKey.arrowRight}).x, 1);
-    expect(aim({LogicalKeyboardKey.arrowUp}).y, -1);
-    expect(aim({LogicalKeyboardKey.arrowDown}).y, 1);
-    expect(aim({LogicalKeyboardKey.arrowUp, LogicalKeyboardKey.arrowRight}).length, closeTo(1, 1e-9));
-    expect(aim({LogicalKeyboardKey.arrowLeft, LogicalKeyboardKey.arrowRight}).x, 0);
-    expect(aim({LogicalKeyboardKey.keyA, LogicalKeyboardKey.keyD}), Vec2.zero);
+    // Повтор клавиши W (нажата раньше) не перебивает текущее, пока D нажата.
+    current = KeyboardBindings.move({w, d}, current: current);
+    expect(current, Direction.right);
+
+    current = KeyboardBindings.move({w}, current: current);
+    expect(current, Direction.up);
   });
 
-  test('дискретные действия: Tab — рейтинг, пробел — взять оружие', () {
+  test('стрелки — огонь в 4 стороны; отпущены — огня нет', () {
+    expect(KeyboardBindings.fire({LogicalKeyboardKey.arrowLeft}, pressed: LogicalKeyboardKey.arrowLeft), Direction.left);
+    expect(KeyboardBindings.fire({LogicalKeyboardKey.arrowUp}, current: Direction.up), Direction.up);
+    expect(KeyboardBindings.fire({}, current: Direction.up), Direction.none);
+  });
+
+  test('WASD не стреляет, стрелки не двигают', () {
+    expect(KeyboardBindings.fire({w}, pressed: w), Direction.none);
+    expect(KeyboardBindings.move({LogicalKeyboardKey.arrowUp}, pressed: LogicalKeyboardKey.arrowUp), Direction.none);
+  });
+
+  test('Tab — рейтинг', () {
     expect(KeyboardBindings.action(LogicalKeyboardKey.tab), GameKeyAction.toggleRating);
-    expect(KeyboardBindings.action(LogicalKeyboardKey.space), GameKeyAction.pick);
-    for (final key in [
-      LogicalKeyboardKey.escape,
-      LogicalKeyboardKey.enter,
-      LogicalKeyboardKey.shiftLeft,
-      LogicalKeyboardKey.keyW,
-      LogicalKeyboardKey.arrowUp,
-      LogicalKeyboardKey.arrowDown,
-      LogicalKeyboardKey.arrowLeft,
-    ]) {
-      expect(KeyboardBindings.action(key), isNull, reason: key.keyLabel);
-    }
+    expect(KeyboardBindings.action(LogicalKeyboardKey.space), isNull);
   });
 }

@@ -53,7 +53,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "battleReadyWait": MessageLookupByLibrary.simpleMessage(
       "Матч готовий, зачекайте мить.",
     ),
-    "battleTitle": MessageLookupByLibrary.simpleMessage("Матч: Tankodrom Arena"),
+    "battleTitle": MessageLookupByLibrary.simpleMessage(
+      "Матч: Tankodrom Arena",
+    ),
     "battleUnavailable": MessageLookupByLibrary.simpleMessage(
       "Сервер не відповідає. Спробуйте ще раз",
     ),
@@ -64,7 +66,6 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "detailsPlayer": MessageLookupByLibrary.simpleMessage("Гравець"),
     "detailsTitle": MessageLookupByLibrary.simpleMessage("Бій"),
-    "draw": MessageLookupByLibrary.simpleMessage("Нічия"),
     "editProfile": MessageLookupByLibrary.simpleMessage("Редагувати профіль"),
     "effects": MessageLookupByLibrary.simpleMessage("Ефекти"),
     "emailInvalid": MessageLookupByLibrary.simpleMessage(
@@ -87,9 +88,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "gamePlayers": m1,
     "gameRating": MessageLookupByLibrary.simpleMessage("Рейтинг"),
     "gameRestart": MessageLookupByLibrary.simpleMessage("Знову"),
-    "gameWeaponStepOn": MessageLookupByLibrary.simpleMessage(
-      "Наступи — зброя зміниться",
-    ),
     "historyDealt": MessageLookupByLibrary.simpleMessage("Завдав"),
     "historyDuration": m2,
     "historyEliminations": MessageLookupByLibrary.simpleMessage("Вибив"),
@@ -109,12 +107,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "Нікнейм: 3–16 символів, латиниця, цифри, _ і -",
     ),
     "nicknameLabel": MessageLookupByLibrary.simpleMessage("Нікнейм"),
-    "notYourTurn": MessageLookupByLibrary.simpleMessage("Хід суперника"),
     "play": MessageLookupByLibrary.simpleMessage("Грати"),
     "playAgain": MessageLookupByLibrary.simpleMessage("Зіграти ще"),
     "playNoBots": MessageLookupByLibrary.simpleMessage("Без ботів"),
     "playTraining": MessageLookupByLibrary.simpleMessage("Тренування"),
-    "playWithAi": MessageLookupByLibrary.simpleMessage("Грати з ШІ"),
     "profile": MessageLookupByLibrary.simpleMessage("Профіль"),
     "profileExperience": m4,
     "profileId": m5,
@@ -140,51 +136,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "statsHitsTaken": MessageLookupByLibrary.simpleMessage("Влучань отримав"),
     "statsSurvived": MessageLookupByLibrary.simpleMessage("Дожив до кінця"),
     "statsTitle": MessageLookupByLibrary.simpleMessage("Статистика"),
-    "versus": MessageLookupByLibrary.simpleMessage("проти"),
     "vibration": MessageLookupByLibrary.simpleMessage("Вібрація"),
-    "weaponCross": MessageLookupByLibrary.simpleMessage("Хрест"),
-    "weaponCrossInfo": MessageLookupByLibrary.simpleMessage(
-      "Вперед, назад і в обидва боки",
-    ),
-    "weaponDouble": MessageLookupByLibrary.simpleMessage("Подвійний"),
-    "weaponDoubleInfo": MessageLookupByLibrary.simpleMessage(
-      "Два паралельні снаряди",
-    ),
-    "weaponLaser": MessageLookupByLibrary.simpleMessage("Лазер"),
-    "weaponLaserInfo": MessageLookupByLibrary.simpleMessage(
-      "Промінь наскрізь — б’є всіх на лінії",
-    ),
-    "weaponRocketSalvo": MessageLookupByLibrary.simpleMessage("Ракетний залп"),
-    "weaponRocketSalvoInfo": MessageLookupByLibrary.simpleMessage(
-      "Самонавідні ракети",
-    ),
-    "weaponSingle": MessageLookupByLibrary.simpleMessage("Одиночний"),
-    "weaponSingleInfo": MessageLookupByLibrary.simpleMessage(
-      "Один снаряд прямо в ціль",
-    ),
-    "weaponSpiral": MessageLookupByLibrary.simpleMessage("Спіраль"),
-    "weaponSpiralInfo": MessageLookupByLibrary.simpleMessage(
-      "Снаряди розходяться спіраллю",
-    ),
-    "weaponSpread": MessageLookupByLibrary.simpleMessage("Віяло"),
-    "weaponSpreadInfo": MessageLookupByLibrary.simpleMessage(
-      "Віяло з п’яти снарядів",
-    ),
-    "weaponSwords": MessageLookupByLibrary.simpleMessage("Мечі"),
-    "weaponSwordsInfo": MessageLookupByLibrary.simpleMessage(
-      "Мечі обертаються навколо тебе; правий стік — де вони повільніші",
-    ),
-    "weaponTriple": MessageLookupByLibrary.simpleMessage("Потрійний"),
-    "weaponTripleInfo": MessageLookupByLibrary.simpleMessage(
-      "Три снаряди вузьким віялом",
-    ),
-    "weaponWave": MessageLookupByLibrary.simpleMessage("Хвиля"),
-    "weaponWaveInfo": MessageLookupByLibrary.simpleMessage(
-      "Снаряди летять хвилею",
-    ),
-    "winner": MessageLookupByLibrary.simpleMessage("Переможець:"),
     "youLost": MessageLookupByLibrary.simpleMessage("Ви програли!"),
     "youWon": MessageLookupByLibrary.simpleMessage("Ви перемогли!"),
-    "yourTurn": MessageLookupByLibrary.simpleMessage("Ваш хід"),
   };
 }
