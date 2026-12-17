@@ -47,7 +47,8 @@ class BattleParticipant {
   final int shells;
   final int burst;
 
-  /// Перезаряжается до этого момента; null — не перезаряжается.
+  /// Когда очередь снова станет полной (сервер сдвигает срок с каждым выстрелом);
+  /// null — очередь полна.
   final DateTime? reloadUntil;
 
   const BattleParticipant({
@@ -75,7 +76,8 @@ class BattleParticipant {
 
   bool isInvulnerable(DateTime now) => invulnerableUntil != null && now.isBefore(invulnerableUntil!);
 
-  bool isReloading(DateTime now) => reloadUntil != null && now.isBefore(reloadUntil!);
+  /// Очередь пуста и ещё не восстановилась — танк не стреляет.
+  bool isReloading(DateTime now) => shells == 0 && reloadUntil != null && now.isBefore(reloadUntil!);
 }
 
 /// Летящий снаряд: позиция и скорость на момент снимка.

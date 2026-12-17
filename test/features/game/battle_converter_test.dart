@@ -109,8 +109,13 @@ void main() {
       expect(me.velocity, const Vec2(5, 0));
       expect(me.shells, 1);
       expect(me.burst, 3);
-      expect(me.isReloading(DateTime.utc(2026)), isTrue);
+      expect(me.isReloading(DateTime.utc(2026)), isFalse, reason: 'снаряд в очереди есть — стреляет');
       expect(me.isInvulnerable(DateTime.utc(2026)), isTrue);
+      expect(
+        BattleConverter.fromProto(proto..participants.first.shells = 0).participant('me')!.isReloading(DateTime.utc(2026)),
+        isTrue,
+        reason: 'очередь пуста до reload_until',
+      );
       expect(state.participant('enemy')!.isActive, isFalse);
       expect(state.participant('enemy')!.velocity, Vec2.zero);
       expect(state.participant('enemy')!.size, 2);
